@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trần Hoàng Thanh Vân & Phan Ngọc Quang Huy - Wedding Invitation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: { DEFAULT: '#113821', dark: '#0B2616', light: '#1A4D2E' },
+                        cream: { DEFAULT: '#FDF9F0', dark: '#F5EEDC', light: '#FFFFFF' },
+                        gold: { DEFAULT: '#D4AF37', light: '#F3E5AB' }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        cursive: ['"Dancing Script"', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Import Fonts: Cormorant Garamond, Plus Jakarta Sans, and Dancing Script -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        body { -webkit-font-smoothing: antialiased; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FDF9F0; }
+        ::-webkit-scrollbar-thumb { background: #113821; border-radius: 3px; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        
+        /* Custom Swiper Styles */
+        .swiper-button-next, .swiper-button-prev {
+            color: rgba(253, 249, 240, 0.8) !important;
+            transform: scale(0.7);
+            transition: all 0.3s;
+        }
+        .swiper-button-next:hover, .swiper-button-prev:hover {
+            color: #D4AF37 !important;
+            transform: scale(0.85);
+        }
+        .swiper-pagination-bullet {
+            background: #FDF9F0 !important;
+            opacity: 0.5;
+        }
+        .swiper-pagination-bullet-active {
+            background: #D4AF37 !important;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-cream text-forest-dark font-sans antialiased selection:bg-forest selection:text-cream">
+
+    <!-- LANGUAGE TOGGLE BUTTON (VI / EN) -->
+    <button id="lang-toggle-btn" type="button" class="fixed top-5 right-5 z-[60] flex items-center gap-1.5 px-3.5 py-1.5 bg-forest/90 backdrop-blur-md text-cream border border-gold/50 rounded-full text-xs font-sans font-semibold tracking-wider shadow-lg hover:bg-forest-light hover:scale-105 active:scale-95 transition-all" aria-label="Switch Language">
+        <span>🌐</span>
+        <span id="lang-toggle-label">EN</span>
+    </button>
+
+    <!-- SPLASH SCREEN (MÀN HÌNH CHỜ NGOÀI BÌA) -->
+    <div id="splash-screen" class="fixed inset-0 z-50 bg-forest flex flex-col items-center justify-center p-6 text-cream transition-opacity duration-700">
+        <div class="absolute inset-0 opacity-5 pointer-events-none flex flex-wrap gap-12 items-center justify-center overflow-hidden text-6xl select-none">
+            <span>囍</span><span>囍</span><span>囍</span><span>囍</span><span>囍</span>
+        </div>
+        <div class="relative z-10 max-w-md w-full bg-forest-light/30 backdrop-blur-md border border-cream/20 rounded-2xl p-8 text-center shadow-2xl">
+            
+            <!-- THIỆP MỜI thay cho Welcome to our wedding -->
+            <h2 data-i18n="splash_title" class="font-serif text-4xl font-bold uppercase tracking-[0.2em] text-gold mb-4 drop-shadow-md">THIỆP MỜI</h2>
+            
+            <div class="font-serif text-5xl mb-4 text-cream">囍</div>
+            <h1 class="font-serif text-4xl font-semibold mb-2 tracking-wide">Thanh Vân</h1>
+            <p class="font-serif italic text-xl text-cream/80 my-1">&</p>
+            <h1 class="font-serif text-4xl font-semibold mb-4 tracking-wide">Quang Huy</h1>
+            <div class="h-px w-16 bg-cream/30 mx-auto my-4"></div>
+            <p data-i18n="splash_date" class="font-sans text-xs tracking-widest uppercase mb-1 text-cream/90">13 Tháng 12, 2026</p>
+            
+            <!-- Vị trí hiển thị tên khách ngoài bìa -->
+            <p data-i18n="splash_invite" class="font-sans text-[13px] uppercase tracking-[0.25em] text-cream/80 mt-8 mb-3 font-semibold">TRÂN TRỌNG KÍNH MỜI:</p>
+            <div id="cover-guest-name" class="font-cursive text-5xl text-gold font-bold mb-10 leading-snug drop-shadow-md min-h-[60px] px-2">Quý Khách</div>
+            
+            <button id="open-invitation-btn" class="group relative inline-flex items-center justify-center px-8 py-3.5 text-sm uppercase tracking-widest font-medium text-forest bg-cream rounded-full shadow-lg transition-all hover:scale-105 active:scale-95">
+                <span data-i18n="open_btn" class="relative z-10 flex items-center gap-2">Mở Thiệp</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- AUDIO CONTROLLER -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <button id="audio-toggle-btn" class="relative group flex items-center justify-center w-12 h-12 bg-forest text-cream rounded-full shadow-lg border border-cream/25 transition-transform hover:scale-110 active:scale-95">
+            <svg class="w-5 h-5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 10l12-3M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
+        </button>
+        <audio id="bg-audio" loop preload="auto"><source src="../assets/audio/bg-music.mp3" type="audio/mpeg"></audio>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="max-w-[680px] mx-auto min-h-screen bg-cream shadow-2xl relative overflow-hidden hidden" id="main-content">
+        
+        <!-- HERO SECTION BÊN TRONG -->
+        <section class="relative bg-forest text-cream pt-8 pb-16 px-6 text-center rounded-b-[40px] shadow-md">
+            
+            <h2 data-i18n="hero_title" class="font-serif text-[28px] font-bold uppercase tracking-[0.2em] text-gold mb-6 drop-shadow-md">THIỆP MỜI</h2>
+            
+            <div class="grid grid-cols-2 items-center justify-center max-w-sm mx-auto mb-4">
+                <div class="text-center">
+                    <span data-i18n="bride_label" class="font-sans block text-[10px] tracking-widest text-cream/70 uppercase mb-1">Cô Dâu</span>
+                    <span class="font-serif text-2xl font-bold tracking-wide">THANH VÂN</span>
+                </div>
+                <div class="text-center">
+                    <span data-i18n="groom_label" class="font-sans block text-[10px] tracking-widest text-cream/70 uppercase mb-1">Chú Rể</span>
+                    <span class="font-serif text-2xl font-bold tracking-wide">QUANG HUY</span>
+                </div>
+            </div>
+            <div class="font-serif text-4xl my-2">囍</div>
+            <p class="font-sans text-xs uppercase tracking-[0.3em] text-cream/90 mt-3 mb-8">✦ Love Never Fails ✦</p>
+            <div class="relative max-w-[280px] md:max-w-[320px] mx-auto rounded-t-[160px] overflow-hidden border-4 border-cream/20 shadow-2xl bg-forest-dark aspect-[3/4]">
+                <img src="../assets/images/hero.jpg" alt="Thanh Vân & Quang Huy" class="w-full h-full object-cover">
+            </div>
+        </section>
+
+        <!-- THÔNG TIN GIA ĐÌNH -->
+        <section class="py-12 px-6 text-center text-forest-dark border-b border-forest/10">
+            <div class="grid grid-cols-2 gap-4 max-w-xl mx-auto mb-10 pb-8 border-b border-forest/10">
+                <div>
+                    <p data-i18n="bride_family" class="font-sans text-[11px] uppercase tracking-widest text-forest font-bold mb-2">NHÀ GÁI</p>
+                    <p class="font-serif text-xl font-bold text-forest-dark">Trần Quang Đông</p>
+                    <p class="font-serif text-xl font-bold text-forest-dark mb-2">Bùi Thị Kim Vi</p>
+                </div>
+                <div>
+                    <p data-i18n="groom_family" class="font-sans text-[11px] uppercase tracking-widest text-forest font-bold mb-2">NHÀ TRAI</p>
+                    <p class="font-serif text-xl font-bold text-forest-dark">Phan Thiện Tín</p>
+                    <p class="font-serif text-xl font-bold text-forest-dark mb-2">Phạm Thị Bích Ngọc</p>
+                </div>
+            </div>
+            <p data-i18n="announce_top" class="font-sans text-xs uppercase tracking-[0.25em] text-gray-500 mb-2">Trân trọng báo tin</p>
+            <p data-i18n="announce_sub" class="font-serif text-lg italic text-gray-700 mb-6">Lễ vu quy của hai con chúng tôi</p>
+            <h3 class="font-serif text-3xl font-bold text-forest tracking-wide mb-1">Trần Hoàng Thanh Vân</h3>
+            <p data-i18n="bride_order" class="font-sans text-[10px] uppercase tracking-widest text-gray-500 mb-4">Út Nữ</p>
+            <p class="font-serif text-2xl text-forest/60 my-2">&</p>
+            <h3 class="font-serif text-3xl font-bold text-forest tracking-wide mb-1">Phan Ngọc Quang Huy</h3>
+            <p data-i18n="groom_order" class="font-sans text-[10px] uppercase tracking-widest text-gray-500 mb-10">Trưởng Nam</p>
+            
+            <div class="max-w-md mx-auto space-y-6">
+                <div class="p-5 rounded-xl bg-cream-dark/40 border border-forest/10 shadow-sm">
+                    <p data-i18n="cer1_title" class="font-sans text-xs uppercase tracking-widest font-bold text-forest mb-2">Lễ Đám Hỏi Được Cử Hành Tại</p>
+                    <p data-i18n="cer1_place" class="font-serif text-xl font-bold text-forest-dark mb-3">Tư Gia Nhà Gái</p>
+                    <p data-i18n="cer1_time" class="font-sans text-sm text-gray-600 mb-3">Vào lúc 2:00 PM</p>
+                    <div class="flex items-center justify-center gap-4 text-forest font-serif font-bold text-lg">
+                        <span data-i18n="day_sun">Chủ Nhật</span>
+                        <span class="text-3xl px-3 py-1 bg-forest text-cream rounded-lg shadow">13</span>
+                        <span data-i18n="month_dec">Tháng 12</span>
+                    </div>
+                    <p data-i18n="lunar_dec13" class="font-sans text-xs text-gray-500 mt-3">2026 (Tức ngày 5 tháng 11 năm Bính Ngọ)</p>
+                </div>
+                <div class="p-5 rounded-xl bg-cream-dark/40 border border-forest/10 shadow-sm">
+                    <p data-i18n="cer2_title" class="font-sans text-xs uppercase tracking-widest font-bold text-forest mb-2">Lễ Thành Hôn Được Cử Hành Tại</p>
+                    <p data-i18n="cer2_place" class="font-serif text-xl font-bold text-forest-dark mb-3">Tư Gia Nhà Trai</p>
+                    <p data-i18n="cer2_time" class="font-sans text-sm text-gray-600 mb-3">Vào lúc 11:00 AM</p>
+                    <div class="flex items-center justify-center gap-4 text-forest font-serif font-bold text-lg">
+                        <span data-i18n="day_thu">Thứ Năm</span>
+                        <span class="text-3xl px-3 py-1 bg-forest text-cream rounded-lg shadow">17</span>
+                        <span data-i18n="month_dec">Tháng 12</span>
+                    </div>
+                    <p data-i18n="lunar_dec17" class="font-sans text-xs text-gray-500 mt-3">2026 (Tức ngày 9 tháng 11 năm Bính Ngọ)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- THÔNG TIN TIỆC CƯỚI & KHÁCH MỜI BÊN TRONG -->
+        <section class="py-12 px-6 text-center text-forest-dark">
+            <div class="inline-block border-b-[1.5px] border-forest pb-2 mb-10">
+                <h2 data-i18n="rec_title" class="font-serif text-2xl font-bold tracking-[0.15em] uppercase text-forest">Thông Tin Tiệc Cưới</h2>
+            </div>
+            
+            <!-- Vị trí hiển thị tên khách bên trong thiệp -->
+            <p data-i18n="rec_invite" class="font-sans text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">Trân trọng kính mời</p>
+            <h3 id="invite-guest-name" class="font-serif text-[28px] font-bold italic text-forest-dark mb-4 leading-tight px-4">Quý Khách</h3>
+            <p data-i18n="rec_join" class="font-sans text-[13px] text-gray-600 mb-10 pb-8 border-b border-forest/10">Đến dự tiệc chung vui cùng gia đình</p>
+
+            <p data-i18n="rec_at" class="font-sans text-[11px] uppercase tracking-widest text-gray-500 mb-3">Tiệc cưới sẽ diễn ra vào lúc:</p>
+            <p class="font-serif text-4xl font-bold text-forest mb-6 drop-shadow-sm">5:00 PM</p>
+            
+            <div class="flex items-center justify-center gap-4 text-forest font-serif font-bold text-2xl mb-4">
+                <span data-i18n="day_sun">Chủ Nhật</span>
+                <span class="text-4xl px-4 py-1.5 bg-forest text-cream rounded-xl shadow-md">13</span>
+                <span data-i18n="month_dec">Tháng 12</span>
+            </div>
+            <p data-i18n="lunar_dec13" class="font-sans text-sm text-gray-600 mb-8">2026 (Tức ngày 5 tháng 11 năm Bính Ngọ)</p>
+            
+            <div class="flex justify-center gap-12 font-sans text-[11px] uppercase tracking-wider text-gray-600 mb-10 border-y border-forest/10 py-5 max-w-sm mx-auto">
+                <div><span data-i18n="welcome_guests">Đón Khách:</span><br><span class="text-forest font-bold text-lg mt-1 block">5:00 PM</span></div>
+                <div><span data-i18n="dinner_begins">Khai Tiệc:</span><br><span class="text-forest font-bold text-lg mt-1 block">5:30 PM</span></div>
+            </div>
+            
+            <!-- LỊCH THÁNG -->
+            <div class="max-w-[280px] mx-auto bg-cream-dark/30 border border-forest/15 rounded-2xl p-5 shadow-sm mb-6">
+                <p data-i18n="cal_header" class="font-serif font-bold text-xl text-forest mb-4">Tháng 12 / 2026</p>
+                <div class="grid grid-cols-7 gap-1 font-sans text-[11px] text-gray-500 mb-4 font-semibold uppercase">
+                    <span data-i18n="cal_sun" class="text-red-700">CN</span><span data-i18n="cal_mon">T2</span><span data-i18n="cal_tue">T3</span><span data-i18n="cal_wed">T4</span><span data-i18n="cal_thu">T5</span><span data-i18n="cal_fri">T6</span><span data-i18n="cal_sat">T7</span>
+                </div>
+                <div class="grid grid-cols-7 gap-y-3 gap-x-1 font-sans text-sm text-forest-dark">
+                    <span class="text-gray-300">29</span><span class="text-gray-300">30</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                    <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+                    <span class="relative font-bold text-cream bg-forest rounded-full w-7 h-7 flex items-center justify-center mx-auto shadow-md">13 <span class="absolute -top-1 -right-1 text-[10px]">❤️</span></span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+                    <span>19</span>
+                    <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+                    <span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span class="text-gray-300">1</span><span class="text-gray-300">2</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALBUM ẢNH (CAROUSEL) -->
+        <section class="py-12 bg-forest text-cream relative">
+            <div class="text-center mb-8">
+                <div class="inline-block border-b-[1.5px] border-cream/40 pb-1">
+                    <h2 data-i18n="album_title" class="font-serif text-2xl font-bold tracking-[0.15em] uppercase">Album Ảnh</h2>
+                </div>
+            </div>
+            
+            <div class="swiper album-swiper max-w-xl mx-auto px-10 relative">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide bg-forest-dark rounded-2xl overflow-hidden shadow-2xl aspect-[3/4] border border-cream/20">
+                        <img src="../assets/images/gallery-1.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="swiper-slide bg-forest-dark rounded-2xl overflow-hidden shadow-2xl aspect-[3/4] border border-cream/20">
+                        <img src="../assets/images/gallery-2.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="swiper-slide bg-forest-dark rounded-2xl overflow-hidden shadow-2xl aspect-[3/4] border border-cream/20">
+                        <img src="../assets/images/gallery-3.jpg" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <!-- Controls -->
+                <div class="swiper-pagination !bottom-[-35px]"></div>
+                <div class="swiper-button-prev !left-2"></div>
+                <div class="swiper-button-next !right-2"></div>
+            </div>
+            <div class="h-12"></div>
+        </section>
+
+        <!-- ĐỊA ĐIỂM TỔ CHỨC -->
+        <section class="py-12 bg-cream border-t border-forest/10 px-6 text-center">
+            
+            <!-- Tiêu đề có gạch ngang 2 bên như mẫu -->
+            <div class="flex items-center justify-center gap-4 mb-6">
+                <div class="h-[1.5px] bg-forest flex-1 max-w-[60px]"></div>
+                <h2 data-i18n="venue_heading" class="font-serif text-[18px] md:text-xl font-bold tracking-[0.15em] uppercase text-forest">Tiệc Cưới Sẽ Tổ Chức Tại</h2>
+                <div class="h-[1.5px] bg-forest flex-1 max-w-[60px]"></div>
+            </div>
+            
+            <p data-i18n="venue_type" class="font-serif font-bold text-lg md:text-xl text-forest-dark mb-1">NHÀ HÀNG TIỆC CƯỚI</p>
+            <p class="font-serif font-bold text-lg md:text-xl text-forest-dark mb-4">CÔ NA</p>
+            
+            <p data-i18n-html="venue_address" class="font-sans text-[13px] text-gray-700 mb-8 max-w-sm mx-auto leading-relaxed">
+                91/1 Võ Văn Mén<br>Phường Long Bình - Đồng Nai
+            </p>
+            
+            <div class="max-w-lg mx-auto rounded-2xl overflow-hidden shadow-lg border border-forest/20 mb-8 h-72">
+                <iframe src="https://maps.google.com/maps?q=Nh%C3%A0%20H%C3%A0ng%20Ti%E1%BB%87c%20C%C6%B0%E1%BB%9Bi%20C%C3%B4%20Na%2C%2091%2F1%20V%C3%B5%20V%C4%83n%20M%C3%A9n%2C%20Long%20B%C3%ACnh%2C%20%C4%90%E1%BB%93ng%20Nai&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <a href="https://maps.app.goo.gl/jVfp6FkagxZA2Fqg6?g_st=ic" target="_blank" class="font-sans inline-flex items-center justify-center px-10 py-3 bg-forest text-cream text-[11px] uppercase tracking-[0.2em] font-bold rounded-full shadow-md hover:bg-forest-light transition-all mb-4">
+                <span data-i18n="open_map">Mở Bản Đồ</span>
+            </a>
+        </section>
+
+        <!-- GUESTBOOK -->
+        <section class="py-12 bg-cream-dark/20 border-t border-forest/10 px-6 text-center">
+            <div class="inline-block border-b-2 border-forest pb-1 mb-8">
+                <h2 data-i18n="gb_title" class="font-serif text-2xl font-bold tracking-widest uppercase text-forest">Sổ Lưu Bút</h2>
+            </div>
+            
+            <div class="max-w-md mx-auto text-left mb-10">
+                <form id="guestbook-form" class="space-y-4">
+                    <input type="text" id="guest-name" required data-i18n-placeholder="gb_name_ph" placeholder="Nhập tên*" class="w-full px-4 py-3.5 bg-white border border-forest/20 rounded-xl font-sans text-sm focus:outline-none focus:border-forest text-forest-dark shadow-sm">
+                    <div class="relative shadow-sm rounded-xl">
+                        <textarea id="guest-message" required data-i18n-placeholder="gb_msg_ph" placeholder="Nhập lời chúc*" rows="3" class="w-full px-4 py-3.5 bg-white border border-forest/20 rounded-xl font-sans text-sm focus:outline-none focus:border-forest text-forest-dark resize-none"></textarea>
+                        <button type="button" id="magic-wand-btn" class="absolute bottom-3 right-3 p-2 bg-cream text-forest rounded-full hover:bg-forest/10 transition-colors" data-i18n-title="gb_suggest_title" title="Gợi ý lời chúc">🪄</button>
+                    </div>
+                    <button type="submit" id="submit-wish-btn" class="w-full py-4 bg-forest text-cream font-sans text-xs uppercase tracking-widest font-bold rounded-xl shadow-md hover:bg-forest-light transition-colors">
+                        <span data-i18n="gb_submit">Gửi Lời Chúc</span>
+                    </button>
+                </form>
+                <p id="form-status" class="text-xs text-center mt-3 hidden font-sans"></p>
+            </div>
+
+            <div id="wishes-container" class="max-w-md mx-auto space-y-4 max-h-[380px] overflow-y-auto pr-2 custom-scrollbar text-left">
+                <div class="p-5 bg-white rounded-xl border border-forest/10 shadow-sm text-center">
+                    <p data-i18n="gb_loading" class="font-sans text-sm text-gray-500">Đang tải lời chúc...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-forest-dark text-cream text-center py-16 px-6">
+            <p data-i18n="footer_thanks" class="font-serif text-[11px] uppercase tracking-[0.3em] text-cream/70 mb-4">Lời Cảm Ơn</p>
+            <p data-i18n="footer_line1" class="font-serif italic text-xl text-cream/90 mb-2">Sự hiện diện của quý khách</p>
+            <p data-i18n="footer_line2" class="font-sans text-[11px] uppercase tracking-widest text-cream/60">Là niềm vinh hạnh của gia đình chúng tôi!</p>
+            <div class="mt-8 font-serif text-3xl text-gold/80">囍</div>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxBba8CfUv2xOj6UHLeq0ua5Zwc0M6cmat1zSoXL14-NqjENxhg7cfNTAAjXWaVdlwjHA/exec"; 
+        
+        let myWishes = JSON.parse(localStorage.getItem('myWeddingWishes')) || [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const splashScreen = document.getElementById('splash-screen');
+            const mainContent = document.getElementById('main-content');
+            const openBtn = document.getElementById('open-invitation-btn');
+            const audioToggleBtn = document.getElementById('audio-toggle-btn');
+            const bgAudio = document.getElementById('bg-audio');
+
+            // XỬ LÝ TÊN KHÁCH MỜI & NGÔN NGỮ TỪ URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestName = urlParams.get('to');
+            const hasCustomGuest = Boolean(guestName);
+            
+            if (guestName) {
+                const decodedName = decodeURIComponent(guestName.replace(/\+/g, ' '));
+                const coverName = document.getElementById('cover-guest-name');
+                const inviteName = document.getElementById('invite-guest-name');
+                
+                if(coverName) coverName.textContent = decodedName;
+                if(inviteName) inviteName.textContent = decodedName;
+            }
+
+            // MULTILANGUAGE (VI / EN)
+            const translations = {
+                vi: {
+                    splash_title: "THIỆP MỜI",
+                    splash_date: "13 Tháng 12, 2026",
+                    splash_invite: "TRÂN TRỌNG KÍNH MỜI:",
+                    default_guest: "Quý Khách",
+                    open_btn: "Mở Thiệp",
+                    hero_title: "THIỆP MỜI",
+                    bride_label: "Cô Dâu",
+                    groom_label: "Chú Rể",
+                    bride_family: "NHÀ GÁI",
+                    groom_family: "NHÀ TRAI",
+                    announce_top: "Trân trọng báo tin",
+                    announce_sub: "Lễ vu quy của hai con chúng tôi",
+                    bride_order: "Út Nữ",
+                    groom_order: "Trưởng Nam",
+                    cer1_title: "Lễ Đám Hỏi Được Cử Hành Tại",
+                    cer1_place: "Tư Gia Nhà Gái",
+                    cer1_time: "Vào lúc 2:00 PM",
+                    cer2_title: "Lễ Thành Hôn Được Cử Hành Tại",
+                    cer2_place: "Tư Gia Nhà Trai",
+                    cer2_time: "Vào lúc 11:00 AM",
+                    day_sun: "Chủ Nhật",
+                    day_thu: "Thứ Năm",
+                    month_dec: "Tháng 12",
+                    lunar_dec13: "2026 (Tức ngày 5 tháng 11 năm Bính Ngọ)",
+                    lunar_dec17: "2026 (Tức ngày 9 tháng 11 năm Bính Ngọ)",
+                    rec_title: "Thông Tin Tiệc Cưới",
+                    rec_invite: "Trân trọng kính mời",
+                    rec_join: "Đến dự tiệc chung vui cùng gia đình",
+                    rec_at: "Tiệc cưới sẽ diễn ra vào lúc:",
+                    welcome_guests: "Đón Khách:",
+                    dinner_begins: "Khai Tiệc:",
+                    cal_header: "Tháng 12 / 2026",
+                    cal_sun: "CN", cal_mon: "T2", cal_tue: "T3", cal_wed: "T4", cal_thu: "T5", cal_fri: "T6", cal_sat: "T7",
+                    album_title: "Album Ảnh",
+                    venue_heading: "Tiệc Cưới Sẽ Tổ Chức Tại",
+                    venue_type: "NHÀ HÀNG TIỆC CƯỚI",
+                    venue_address: "91/1 Võ Văn Mén<br>Phường Long Bình - Đồng Nai",
+                    open_map: "Mở Bản Đồ",
+                    gb_title: "Sổ Lưu Bút",
+                    gb_name_ph: "Nhập tên*",
+                    gb_msg_ph: "Nhập lời chúc*",
+                    gb_suggest_title: "Gợi ý lời chúc",
+                    gb_submit: "Gửi Lời Chúc",
+                    gb_sending: "Đang gửi...",
+                    gb_success: "Cảm ơn bạn đã gửi lời chúc!",
+                    gb_error: "Có lỗi xảy ra. Vui lòng thử lại!",
+                    gb_loading: "Đang tải lời chúc...",
+                    gb_empty: "Hãy là người đầu tiên gửi lời chúc!",
+                    gb_delete: "Xóa",
+                    gb_confirm_delete: "Bạn có chắc chắn muốn xóa lời chúc này?",
+                    footer_thanks: "Lời Cảm Ơn",
+                    footer_line1: "Sự hiện diện của quý khách",
+                    footer_line2: "Là niềm vinh hạnh của gia đình chúng tôi!"
+                },
+                en: {
+                    splash_title: "WEDDING INVITATION",
+                    splash_date: "December 13, 2026",
+                    splash_invite: "CORDIALLY INVITING:",
+                    default_guest: "Distinguished Guest",
+                    open_btn: "Open Invitation",
+                    hero_title: "WEDDING INVITATION",
+                    bride_label: "Bride",
+                    groom_label: "Groom",
+                    bride_family: "BRIDE'S FAMILY",
+                    groom_family: "GROOM'S FAMILY",
+                    announce_top: "Joyfully Announce",
+                    announce_sub: "The wedding ceremony of our children",
+                    bride_order: "Youngest Daughter",
+                    groom_order: "Eldest Son",
+                    cer1_title: "Engagement Ceremony Held At",
+                    cer1_place: "Bride's Family Residence",
+                    cer1_time: "At 2:00 PM",
+                    cer2_title: "Wedding Ceremony Held At",
+                    cer2_place: "Groom's Family Residence",
+                    cer2_time: "At 11:00 AM",
+                    day_sun: "Sunday",
+                    day_thu: "Thursday",
+                    month_dec: "December",
+                    lunar_dec13: "2026 (Lunar: 5th day of 11th month, Year of the Fire Horse)",
+                    lunar_dec17: "2026 (Lunar: 9th day of 11th month, Year of the Fire Horse)",
+                    rec_title: "Wedding Reception",
+                    rec_invite: "Cordially Inviting",
+                    rec_join: "To join our families in celebrating this joyous occasion",
+                    rec_at: "The reception will take place at:",
+                    welcome_guests: "Welcome Guests:",
+                    dinner_begins: "Dinner Begins:",
+                    cal_header: "December 2026",
+                    cal_sun: "Sun", cal_mon: "Mon", cal_tue: "Tue", cal_wed: "Wed", cal_thu: "Thu", cal_fri: "Fri", cal_sat: "Sat",
+                    album_title: "Photo Gallery",
+                    venue_heading: "Reception Venue",
+                    venue_type: "WEDDING RESTAURANT",
+                    venue_address: "91/1 Vo Van Men Street<br>Long Binh Ward, Dong Nai",
+                    open_map: "Open in Maps",
+                    gb_title: "Guestbook",
+                    gb_name_ph: "Your name*",
+                    gb_msg_ph: "Write your wishes*",
+                    gb_suggest_title: "Suggest a wish",
+                    gb_submit: "Send Wishes",
+                    gb_sending: "Sending...",
+                    gb_success: "Thank you for your warm wishes!",
+                    gb_error: "Something went wrong. Please try again!",
+                    gb_loading: "Loading wishes...",
+                    gb_empty: "Be the first to leave your wishes!",
+                    gb_delete: "Delete",
+                    gb_confirm_delete: "Are you sure you want to delete this wish?",
+                    footer_thanks: "With Gratitude",
+                    footer_line1: "Your presence is our greatest honor",
+                    footer_line2: "Thank you for celebrating our special day with us!"
+                }
+            };
+
+            let currentLang = (urlParams.get('lang') || '').toLowerCase() === 'en' ? 'en' : 'vi';
+
+            function applyLanguage(lang) {
+                currentLang = lang;
+                const t = translations[lang];
+                document.documentElement.lang = lang;
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (t[key]) el.textContent = t[key];
+                });
+                document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-html');
+                    if (t[key]) el.innerHTML = t[key];
+                });
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    if (t[key]) el.setAttribute('placeholder', t[key]);
+                });
+                document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-title');
+                    if (t[key]) el.setAttribute('title', t[key]);
+                });
+
+                if (!hasCustomGuest) {
+                    const coverName = document.getElementById('cover-guest-name');
+                    const inviteName = document.getElementById('invite-guest-name');
+                    if (coverName) coverName.textContent = t.default_guest;
+                    if (inviteName) inviteName.textContent = t.default_guest;
+                }
+
+                const toggleLabel = document.getElementById('lang-toggle-label');
+                if (toggleLabel) toggleLabel.textContent = lang === 'vi' ? 'EN' : 'VI';
+            }
+
+            applyLanguage(currentLang);
+
+            document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+                applyLanguage(currentLang === 'vi' ? 'en' : 'vi');
+                if (!document.getElementById('main-content').classList.contains('hidden')) {
+                    fetchWishes();
+                }
+            });
+
+            // MỞ THIỆP & KHỞI TẠO SWIPER
+            openBtn.addEventListener('click', () => {
+                splashScreen.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    splashScreen.style.display = 'none';
+                    mainContent.classList.remove('hidden');
+                    
+                    // Khởi tạo Album Ảnh (Swiper Carousel) với các nút điều hướng
+                    if (typeof Swiper !== 'undefined') {
+                        new Swiper('.album-swiper', { 
+                            effect: 'coverflow', 
+                            grabCursor: true, 
+                            centeredSlides: true, 
+                            slidesPerView: 'auto', 
+                            coverflowEffect: { rotate: 10, stretch: 0, depth: 100, modifier: 1, slideShadows: true }, 
+                            pagination: { el: '.swiper-pagination', clickable: true },
+                            navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+                            loop: true 
+                        });
+                    }
+                    
+                    // Tự động cuộn mượt mà
+                    let autoScroll = setInterval(() => { window.scrollBy({ top: 1, left: 0, behavior: 'auto' }); }, 30); 
+                    const stopScroll = () => { if (autoScroll) { clearInterval(autoScroll); autoScroll = null; } };
+                    window.addEventListener('touchstart', stopScroll, { passive: true });
+                    window.addEventListener('wheel', stopScroll, { passive: true });
+                    window.addEventListener('mousedown', stopScroll, { passive: true });
+                }, 700);
+
+                bgAudio.play().then(() => { audioToggleBtn.style.borderColor = '#113821'; }).catch(err => console.log("Autoplay restricted:", err));
+                fetchWishes();
+            });
+
+            // AUDIO CONTROLS
+            audioToggleBtn.addEventListener('click', () => {
+                if (bgAudio.paused) { bgAudio.play(); audioToggleBtn.style.borderColor = '#113821'; } 
+                else { bgAudio.pause(); audioToggleBtn.style.borderColor = 'rgba(17,56,33,0.4)'; }
+            });
+
+            // GUESTBOOK FORM & API
+            const suggestionsByLang = {
+                vi: [
+                    "Chúc hai bạn trăm năm hạnh phúc, răng long đầu bạc!",
+                    "Chúc cô dâu chú rể mãi mãi yêu thương nhau như ngày đầu.",
+                    "Happy Wedding! Chúc hai bạn một đời bình an và hạnh phúc."
+                ],
+                en: [
+                    "Wishing you a lifetime of love, laughter, and happiness together!",
+                    "Congratulations to the bride and groom! May your love grow stronger every day.",
+                    "Happy Wedding! Wishing you both endless joy and a wonderful life ahead."
+                ]
+            };
+            document.getElementById('magic-wand-btn').addEventListener('click', () => {
+                const list = suggestionsByLang[currentLang] || suggestionsByLang.vi;
+                document.getElementById('guest-message').value = list[Math.floor(Math.random() * list.length)];
+            });
+
+            document.getElementById('guestbook-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const t = translations[currentLang];
+                const btn = document.getElementById('submit-wish-btn');
+                const status = document.getElementById('form-status');
+                const name = document.getElementById('guest-name').value;
+                const message = document.getElementById('guest-message').value;
+                const wishId = "wish_" + Date.now(); 
+
+                btn.textContent = t.gb_sending;
+                btn.disabled = true;
+
+                fetch(GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ 'action': 'add', 'name': name, 'message': message, 'id': wishId })
+                }).then(() => {
+                    myWishes.push(wishId);
+                    localStorage.setItem('myWeddingWishes', JSON.stringify(myWishes));
+
+                    status.textContent = t.gb_success;
+                    status.classList.remove('hidden', 'text-red-600');
+                    status.classList.add('text-forest');
+                    document.getElementById('guestbook-form').reset();
+                    btn.innerHTML = `<span data-i18n="gb_submit">${t.gb_submit}</span>`;
+                    btn.disabled = false;
+                    setTimeout(fetchWishes, 1500); 
+                }).catch(() => {
+                    status.textContent = t.gb_error;
+                    status.classList.remove('hidden', 'text-forest');
+                    status.classList.add('text-red-600');
+                    btn.innerHTML = `<span data-i18n="gb_submit">${t.gb_submit}</span>`;
+                    btn.disabled = false;
+                });
+            });
+
+            window.fetchWishes = function() {
+                const t = translations[currentLang];
+                fetch(GOOGLE_SHEET_URL)
+                    .then(res => res.json())
+                    .then(data => {
+                        const container = document.getElementById('wishes-container');
+                        if(data.length === 0) {
+                            container.innerHTML = `<div class="p-5 bg-white rounded-xl border border-forest/10 shadow-sm text-center"><p data-i18n="gb_empty" class="font-sans text-sm text-gray-500">${t.gb_empty}</p></div>`;
+                            return;
+                        }
+                        container.innerHTML = '';
+                        data.forEach(item => {
+                            const isOwner = myWishes.includes(item.id);
+                            const deleteBtnHTML = isOwner ? `<button onclick="deleteWish('${item.id}')" class="text-[10px] text-red-400 hover:text-red-600 font-sans px-2 py-1 rounded bg-red-50 absolute top-4 right-4 transition-colors">${t.gb_delete}</button>` : '';
+
+                            container.innerHTML += `
+                                <div class="relative p-5 bg-white rounded-xl border border-forest/10 shadow-sm pr-14" id="card-${item.id}">
+                                    <p class="font-serif font-bold text-forest-dark text-lg mb-1">${item.name}</p>
+                                    <p class="font-sans text-[13px] text-gray-700 leading-relaxed">${item.message}</p>
+                                    ${deleteBtnHTML}
+                                </div>
+                            `;
+                        });
+                    }).catch(err => console.log("Failed to load wishes", err));
+            }
+
+            window.deleteWish = function(wishId) {
+                if(!confirm(translations[currentLang].gb_confirm_delete)) return;
+                
+                const card = document.getElementById(`card-${wishId}`);
+                if(card) card.style.opacity = '0.5'; 
+
+                fetch(GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ 'action': 'delete', 'id': wishId })
+                }).then(() => {
+                    myWishes = myWishes.filter(id => id !== wishId);
+                    localStorage.setItem('myWeddingWishes', JSON.stringify(myWishes));
+                    setTimeout(fetchWishes, 1500); 
+                });
+            }
+        });
+    </script>
+</body>
+</html>
