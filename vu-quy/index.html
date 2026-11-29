@@ -73,9 +73,9 @@
             <h2 data-i18n="splash_title" class="font-serif text-4xl font-bold uppercase tracking-[0.2em] text-gold mb-4 drop-shadow-md">THIỆP MỜI</h2>
             
             <div class="font-serif text-5xl mb-4 text-cream">囍</div>
-            <h1 class="font-serif text-4xl font-semibold mb-2 tracking-wide">Thanh Vân</h1>
+            <h1 id="splash-name-1" class="font-serif text-4xl font-semibold mb-2 tracking-wide">Thanh Vân</h1>
             <p class="font-serif italic text-xl text-cream/80 my-1">&</p>
-            <h1 class="font-serif text-4xl font-semibold mb-4 tracking-wide">Quang Huy</h1>
+            <h1 id="splash-name-2" class="font-serif text-4xl font-semibold mb-4 tracking-wide">Quang Huy</h1>
             <div class="h-px w-16 bg-cream/30 mx-auto my-4"></div>
             <p data-i18n="splash_date" class="font-sans text-xs tracking-widest uppercase mb-1 text-cream/90">13 Tháng 12, 2026</p>
             
@@ -105,12 +105,12 @@
             
             <h2 data-i18n="hero_title" class="font-serif text-[28px] font-bold uppercase tracking-[0.2em] text-gold mb-6 drop-shadow-md">THIỆP MỜI</h2>
             
-            <div class="grid grid-cols-2 items-center justify-center max-w-sm mx-auto mb-4">
-                <div class="text-center">
+            <div id="hero-couple-grid" class="grid grid-cols-2 items-center justify-center max-w-sm mx-auto mb-4">
+                <div id="hero-bride-col" class="text-center">
                     <span data-i18n="bride_label" class="font-sans block text-[10px] tracking-widest text-cream/70 uppercase mb-1">Cô Dâu</span>
                     <span class="font-serif text-2xl font-bold tracking-wide">THANH VÂN</span>
                 </div>
-                <div class="text-center">
+                <div id="hero-groom-col" class="text-center">
                     <span data-i18n="groom_label" class="font-sans block text-[10px] tracking-widest text-cream/70 uppercase mb-1">Chú Rể</span>
                     <span class="font-serif text-2xl font-bold tracking-wide">QUANG HUY</span>
                 </div>
@@ -124,13 +124,13 @@
 
         <!-- THÔNG TIN GIA ĐÌNH -->
         <section class="py-12 px-6 text-center text-forest-dark border-b border-forest/10">
-            <div class="grid grid-cols-2 gap-4 max-w-xl mx-auto mb-10 pb-8 border-b border-forest/10">
-                <div>
+            <div id="family-grid" class="grid grid-cols-2 gap-4 max-w-xl mx-auto mb-10 pb-8 border-b border-forest/10">
+                <div id="family-bride-col">
                     <p data-i18n="bride_family" class="font-sans text-[11px] uppercase tracking-widest text-forest font-bold mb-2">NHÀ GÁI</p>
                     <p class="font-serif text-xl font-bold text-forest-dark">Trần Quang Đông</p>
                     <p class="font-serif text-xl font-bold text-forest-dark mb-2">Bùi Thị Kim Vi</p>
                 </div>
-                <div>
+                <div id="family-groom-col">
                     <p data-i18n="groom_family" class="font-sans text-[11px] uppercase tracking-widest text-forest font-bold mb-2">NHÀ TRAI</p>
                     <p class="font-serif text-xl font-bold text-forest-dark">Phan Thiện Tín</p>
                     <p class="font-serif text-xl font-bold text-forest-dark mb-2">Phạm Thị Bích Ngọc</p>
@@ -138,11 +138,17 @@
             </div>
             <p data-i18n="announce_top" class="font-sans text-xs uppercase tracking-[0.25em] text-gray-500 mb-2">Trân trọng báo tin</p>
             <p data-i18n="announce_sub" class="font-serif text-lg italic text-gray-700 mb-6">Lễ vu quy của hai con chúng tôi</p>
-            <h3 class="font-serif text-3xl font-bold text-forest tracking-wide mb-1">Trần Hoàng Thanh Vân</h3>
-            <p data-i18n="bride_order" class="font-sans text-[10px] uppercase tracking-widest text-gray-500 mb-4">Út Nữ</p>
-            <p class="font-serif text-2xl text-forest/60 my-2">&</p>
-            <h3 class="font-serif text-3xl font-bold text-forest tracking-wide mb-1">Phan Ngọc Quang Huy</h3>
-            <p data-i18n="groom_order" class="font-sans text-[10px] uppercase tracking-widest text-gray-500 mb-10">Trưởng Nam</p>
+            <div id="couple-names-block" class="flex flex-col items-center">
+                <div id="couple-bride-block" class="order-1">
+                    <h3 class="font-serif text-3xl font-bold text-forest tracking-wide mb-1">Trần Hoàng Thanh Vân</h3>
+                    <p data-i18n="bride_order" class="font-sans text-[10px] uppercase tracking-widest text-gray-500 mb-4">Út Nữ</p>
+                </div>
+                <p class="font-serif text-2xl text-forest/60 my-2 order-2">&</p>
+                <div id="couple-groom-block" class="order-3">
+                    <h3 class="font-serif text-3xl font-bold text-forest tracking-wide mb-1">Phan Ngọc Quang Huy</h3>
+                    <p data-i18n="groom_order" class="font-sans text-[10px] uppercase tracking-widest text-gray-500 mb-10">Trưởng Nam</p>
+                </div>
+            </div>
             
             <div class="max-w-md mx-auto space-y-6">
                 <div class="p-5 rounded-xl bg-cream-dark/40 border border-forest/10 shadow-sm">
@@ -320,6 +326,36 @@
             const urlParams = new URLSearchParams(window.location.search);
             const guestName = urlParams.get('to');
             const hasCustomGuest = Boolean(guestName);
+            const orderParam = (urlParams.get('order') || urlParams.get('first') || urlParams.get('side') || '').toLowerCase();
+            const isGroomFirst = (orderParam === 'groom' || orderParam === 'huy' || orderParam === '1');
+
+            if (isGroomFirst) {
+                document.title = "Phan Ngọc Quang Huy & Trần Hoàng Thanh Vân - Wedding Invitation";
+                const s1 = document.getElementById('splash-name-1');
+                const s2 = document.getElementById('splash-name-2');
+                if (s1 && s2) { s1.textContent = "Quang Huy"; s2.textContent = "Thanh Vân"; }
+
+                const heroGrid = document.getElementById('hero-couple-grid');
+                const heroGroom = document.getElementById('hero-groom-col');
+                const heroBride = document.getElementById('hero-bride-col');
+                if (heroGrid && heroGroom && heroBride) { heroGrid.appendChild(heroGroom); heroGrid.appendChild(heroBride); }
+
+                const famGrid = document.getElementById('family-grid');
+                const famGroom = document.getElementById('family-groom-col');
+                const famBride = document.getElementById('family-bride-col');
+                if (famGrid && famGroom && famBride) { famGrid.appendChild(famGroom); famGrid.appendChild(famBride); }
+
+                const cBride = document.getElementById('couple-bride-block');
+                const cGroom = document.getElementById('couple-groom-block');
+                if (cBride && cGroom) {
+                    cGroom.classList.remove('order-3'); cGroom.classList.add('order-1');
+                    cBride.classList.remove('order-1'); cBride.classList.add('order-3');
+                    const groomOrderEl = cGroom.querySelector('[data-i18n="groom_order"]');
+                    const brideOrderEl = cBride.querySelector('[data-i18n="bride_order"]');
+                    if (groomOrderEl) { groomOrderEl.classList.remove('mb-10'); groomOrderEl.classList.add('mb-4'); }
+                    if (brideOrderEl) { brideOrderEl.classList.remove('mb-4'); brideOrderEl.classList.add('mb-10'); }
+                }
+            }
             
             if (guestName) {
                 const decodedName = decodeURIComponent(guestName.replace(/\+/g, ' '));
