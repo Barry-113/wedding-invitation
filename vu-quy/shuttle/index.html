@@ -109,6 +109,7 @@
                         </div>
                         <p data-i18n="stop1_title" class="font-serif text-xl font-bold text-forest-dark">Trạm 1: Thảo Cầm Viên</p>
                         <p data-i18n="stop1_desc" class="font-sans text-xs text-gray-600 mt-0.5">Tập trung từ 15:30 · Xe lăn bánh đúng 15:45</p>
+                        <p data-i18n="captain_tbd" class="font-sans text-[11px] text-forest/80 font-medium mt-2 pt-2 border-t border-forest/10">🪪 Trưởng xe: Sẽ cập nhật tên &amp; SĐT tại đây trước ngày 13/12</p>
                     </div>
                 </div>
 
@@ -122,6 +123,7 @@
                         </div>
                         <p data-i18n="stop2_title" class="font-serif text-xl font-bold text-forest-dark">Trạm 2: Cầu vượt vào ga Metro Thủ Đức</p>
                         <p data-i18n="stop2_desc" class="font-sans text-xs text-gray-600 mt-0.5">Đường Song Hành, gần Co.opmart Thủ Đức · Khởi hành 16:15</p>
+                        <p data-i18n="captain_tbd" class="font-sans text-[11px] text-forest/80 font-medium mt-2 pt-2 border-t border-forest/10">🪪 Trưởng xe: Sẽ cập nhật tên &amp; SĐT tại đây trước ngày 13/12</p>
                     </div>
                 </div>
 
@@ -135,6 +137,7 @@
                         </div>
                         <p data-i18n="stop3_title" class="font-serif text-xl font-bold text-forest-dark">Trạm 3: Suối Tiên</p>
                         <p data-i18n="stop3_desc" class="font-sans text-xs text-gray-600 mt-0.5">Chặng cuối trước khi thẳng tiến Đồng Nai · Khởi hành 16:35</p>
+                        <p data-i18n="captain_tbd" class="font-sans text-[11px] text-forest/80 font-medium mt-2 pt-2 border-t border-forest/10">🪪 Trưởng xe: Sẽ cập nhật tên &amp; SĐT tại đây trước ngày 13/12</p>
                     </div>
                 </div>
 
@@ -171,6 +174,12 @@
                     </div>
                 </div>
             </div>
+
+            <div class="max-w-md mx-auto mt-6 p-3.5 rounded-xl bg-gold/15 border border-gold/40 text-center">
+                <p data-i18n="bookmark_note" class="font-sans text-xs text-forest-dark leading-relaxed">
+                    🔖 <strong>Mẹo nhỏ:</strong> Quý Khách nhớ lưu lại đường link này nhé — tụi mình sẽ cập nhật <strong>thông tin Trưởng xe (tên, SĐT &amp; biển số)</strong> cho từng trạm ngay trên trang này để Quý Khách tiện theo dõi!
+                </p>
+            </div>
         </section>
 
         <!-- REGISTRATION FORM & RECAP SECTION -->
@@ -178,7 +187,7 @@
             <div class="text-center mb-8">
                 <div class="inline-block border-b-[1.5px] border-forest pb-1.5">
                     <h2 id="section-heading" data-i18n="form_heading" class="font-serif text-2xl font-bold tracking-[0.12em] uppercase text-forest">
-                        Chốt Chỗ &amp; Yêu Cầu Riêng
+                        Thông Tin Xe Đón &amp; Yêu Cầu Riêng
                     </h2>
                 </div>
                 <p id="section-sub" data-i18n="form_sub" class="font-sans text-xs text-gray-600 mt-3 max-w-md mx-auto">
@@ -301,7 +310,7 @@
                 <!-- Submit -->
                 <div class="space-y-2.5">
                     <button type="submit" id="submit-btn" class="w-full py-4 bg-forest text-cream font-sans text-xs uppercase tracking-[0.2em] font-bold rounded-xl shadow-lg hover:bg-forest-light active:scale-[0.99] transition-all">
-                        <span id="submit-btn-label" data-i18n="btn_submit">Chốt Chỗ Lên Xe!</span>
+                        <span id="submit-btn-label" data-i18n="btn_submit">Gửi Thông Tin</span>
                     </button>
                     <button type="button" id="cancel-edit-btn" class="hidden w-full py-3 bg-white text-forest border border-forest/25 font-sans text-xs uppercase tracking-wider font-semibold rounded-xl hover:bg-cream-dark transition-all">
                         <span data-i18n="btn_cancel_edit">Hủy chỉnh sửa</span>
@@ -315,8 +324,8 @@
             <div id="recap-card" class="hidden max-w-md mx-auto bg-white border-2 border-forest/20 rounded-2xl p-6 shadow-xl">
                 <div class="text-center pb-4 mb-4 border-b border-forest/10">
                     <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-forest text-gold text-2xl mb-2 shadow">✓</div>
-                    <h3 data-i18n="recap_title" class="font-serif text-2xl font-bold text-forest-dark">Đã Chốt Chỗ Thành Công!</h3>
-                    <p data-i18n="recap_sub" class="font-sans text-xs text-gray-600 mt-1">Thông tin của Quý Khách đã được ghi nhận — hẹn gặp Quý Khách ngày 13/12 nhé!</p>
+                    <h3 data-i18n="recap_title" class="font-serif text-2xl font-bold text-forest-dark">Đã Ghi Nhận Thông Tin!</h3>
+                    <p data-i18n="recap_sub" class="font-sans text-xs text-gray-600 mt-1">Thông tin của Quý Khách đã được lưu lại. Nhớ giữ link này để xem thông tin Trưởng xe từng trạm gần ngày 13/12 nhé!</p>
                 </div>
 
                 <dl class="space-y-3 text-sm font-sans mb-6">
@@ -400,7 +409,9 @@
                 dinner_desc: "Chính thức nhập tiệc chung vui cùng Thanh Vân & Quang Huy!",
                 return_title: "Xe Đưa Quý Khách Về Lại TP.HCM",
                 return_desc: "Xe khởi hành từ Nhà Hàng Cô Na lúc 20:30, trả khách tại các trạm ban đầu.",
-                form_heading: "Chốt Chỗ & Yêu Cầu Riêng",
+                captain_tbd: "🪪 Trưởng xe: Sẽ cập nhật tên & SĐT tại đây trước ngày 13/12",
+                bookmark_note: "🔖 Mẹo nhỏ: Quý Khách nhớ lưu lại link này nhé — tụi mình sẽ cập nhật thông tin Trưởng xe (tên, SĐT & biển số) cho từng trạm ngay trên trang này để tiện theo dõi!",
+                form_heading: "Thông Tin Xe Đón & Yêu Cầu Riêng",
                 form_sub: "Điền nhanh 30 giây để tụi mình xếp xe rộng rãi và chuẩn bị đúng gu ăn uống cho Quý Khách nha!",
                 lbl_name: "Tên của Quý Khách *",
                 ph_name: "Tên hoặc biệt danh để bác tài gọi điểm danh",
@@ -421,13 +432,13 @@
                 pref_veg_sub: "Tụi mình sẽ báo nhà hàng chuẩn bị riêng mâm chay thanh đạm cho Quý Khách.",
                 lbl_note: "Ghi chú thêm (nếu có)",
                 ph_note: "VD: Đi cùng 1 người bạn, hơi say xe cần ngồi đầu...",
-                btn_submit: "Chốt Chỗ Lên Xe!",
+                btn_submit: "Gửi Thông Tin",
                 btn_update: "Cập Nhật Thông Tin",
                 btn_cancel_edit: "Hủy chỉnh sửa",
                 btn_sending: "Đang lưu thông tin...",
                 msg_error: "Có lỗi xảy ra, Quý Khách vui lòng thử lại giúp tụi mình nhé!",
-                recap_title: "Đã Chốt Chỗ Thành Công!",
-                recap_sub: "Thông tin của Quý Khách đã được ghi nhận — hẹn gặp Quý Khách ngày 13/12 nhé!",
+                recap_title: "Đã Ghi Nhận Thông Tin!",
+                recap_sub: "Thông tin của Quý Khách đã được lưu lại. Nhớ giữ link này để xem thông tin Trưởng xe từng trạm gần ngày 13/12 nhé!",
                 recap_name: "Khách mời:",
                 recap_phone: "SĐT / Zalo:",
                 recap_pickup: "Điểm đón:",
@@ -462,8 +473,10 @@
                 dinner_desc: "Let's raise our glasses and celebrate with Thanh Vân & Quang Huy!",
                 return_title: "Return Shuttle to Ho Chi Minh City",
                 return_desc: "Shuttle departs Cô Na Restaurant at 8:30 PM, dropping off at the original pickup stops.",
-                form_heading: "Reserve Your Seat & Preferences",
-                form_sub: "Takes 30 seconds so we can save you a comfy seat and prep your food & drinks!",
+                captain_tbd: "🪪 Shuttle Captain: Name & phone will be updated here before Dec 13",
+                bookmark_note: "🔖 Tip: Please bookmark this link — we'll post each stop's Shuttle Captain (name, phone & plate number) right here closer to Dec 13!",
+                form_heading: "Shuttle & Special Requests",
+                form_sub: "Takes 30 seconds so we can coordinate your pickup stop and prep your food & drinks!",
                 lbl_name: "Your Name *",
                 ph_name: "Name or nickname for our shuttle roll call",
                 lbl_phone: "Mobile / Zalo Number *",
@@ -483,13 +496,13 @@
                 pref_veg_sub: "We'll ask the restaurant to prepare a dedicated vegetarian menu for you.",
                 lbl_note: "Extra Notes (Optional)",
                 ph_note: "e.g., Coming with a +1, prefer front seat...",
-                btn_submit: "Save My Seat!",
+                btn_submit: "Submit Preferences",
                 btn_update: "Update Registration",
                 btn_cancel_edit: "Cancel Edit",
                 btn_sending: "Saving...",
                 msg_error: "Something went wrong. Please try again!",
-                recap_title: "You're on the List!",
-                recap_sub: "Your choices are saved — see you on Dec 13!",
+                recap_title: "Preferences Saved!",
+                recap_sub: "Your preferences are saved. Keep this link handy to check your Shuttle Captain details before Dec 13!",
                 recap_name: "Guest:",
                 recap_phone: "Mobile / Zalo:",
                 recap_pickup: "Pickup Stop:",
