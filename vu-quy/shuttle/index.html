@@ -163,19 +163,20 @@
             </div>
         </section>
 
-        <!-- REGISTRATION FORM -->
-        <section class="py-10 px-6 bg-cream-dark/25 border-b border-forest/10">
+        <!-- REGISTRATION FORM & RECAP SECTION -->
+        <section id="form-section" class="py-10 px-6 bg-cream-dark/25 border-b border-forest/10">
             <div class="text-center mb-8">
                 <div class="inline-block border-b-[1.5px] border-forest pb-1.5">
-                    <h2 data-i18n="form_heading" class="font-serif text-2xl font-bold tracking-[0.12em] uppercase text-forest">
+                    <h2 id="section-heading" data-i18n="form_heading" class="font-serif text-2xl font-bold tracking-[0.12em] uppercase text-forest">
                         Chốt Chỗ &amp; Yêu Cầu Riêng
                     </h2>
                 </div>
-                <p data-i18n="form_sub" class="font-sans text-xs text-gray-600 mt-3 max-w-md mx-auto">
+                <p id="section-sub" data-i18n="form_sub" class="font-sans text-xs text-gray-600 mt-3 max-w-md mx-auto">
                     Điền nhanh 30 giây để tụi mình xếp xe rộng rãi và chuẩn bị đúng gu ăn uống cho bạn nha!
                 </p>
             </div>
 
+            <!-- REGISTRATION FORM -->
             <form id="shuttle-form" class="max-w-md mx-auto space-y-6">
                 <!-- Name & Phone -->
                 <div class="space-y-4">
@@ -288,12 +289,58 @@
                 </div>
 
                 <!-- Submit -->
-                <button type="submit" id="submit-btn" class="w-full py-4 bg-forest text-cream font-sans text-xs uppercase tracking-[0.2em] font-bold rounded-xl shadow-lg hover:bg-forest-light active:scale-[0.99] transition-all">
-                    <span data-i18n="btn_submit">Chốt Chỗ Lên Xe!</span>
-                </button>
+                <div class="space-y-2.5">
+                    <button type="submit" id="submit-btn" class="w-full py-4 bg-forest text-cream font-sans text-xs uppercase tracking-[0.2em] font-bold rounded-xl shadow-lg hover:bg-forest-light active:scale-[0.99] transition-all">
+                        <span id="submit-btn-label" data-i18n="btn_submit">Chốt Chỗ Lên Xe!</span>
+                    </button>
+                    <button type="button" id="cancel-edit-btn" class="hidden w-full py-3 bg-white text-forest border border-forest/25 font-sans text-xs uppercase tracking-wider font-semibold rounded-xl hover:bg-cream-dark transition-all">
+                        <span data-i18n="btn_cancel_edit">Hủy chỉnh sửa</span>
+                    </button>
+                </div>
 
-                <div id="form-feedback" class="hidden p-4 rounded-xl text-center text-sm font-sans"></div>
+                <div id="form-error" class="hidden p-4 rounded-xl text-center text-sm font-sans bg-red-50 text-red-700 font-medium border border-red-200"></div>
             </form>
+
+            <!-- RECAP CARD (SHOWN AFTER SUBMIT / ON REVISIT TO PREVENT DUPLICATES) -->
+            <div id="recap-card" class="hidden max-w-md mx-auto bg-white border-2 border-forest/20 rounded-2xl p-6 shadow-xl">
+                <div class="text-center pb-4 mb-4 border-b border-forest/10">
+                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-forest text-gold text-2xl mb-2 shadow">✓</div>
+                    <h3 data-i18n="recap_title" class="font-serif text-2xl font-bold text-forest-dark">Đã Chốt Chỗ Thành Công!</h3>
+                    <p data-i18n="recap_sub" class="font-sans text-xs text-gray-600 mt-1">Thông tin của bạn đã được ghi nhận — hẹn gặp bạn ngày 13/12 nhé!</p>
+                </div>
+
+                <dl class="space-y-3 text-sm font-sans mb-6">
+                    <div class="flex justify-between gap-4 py-1.5 border-b border-forest/5">
+                        <dt data-i18n="recap_name" class="text-gray-500 shrink-0">Khách mời:</dt>
+                        <dd id="recap-val-name" class="font-semibold text-forest-dark text-right"></dd>
+                    </div>
+                    <div class="flex justify-between gap-4 py-1.5 border-b border-forest/5">
+                        <dt data-i18n="recap_phone" class="text-gray-500 shrink-0">SĐT / Zalo:</dt>
+                        <dd id="recap-val-phone" class="font-semibold text-forest-dark text-right"></dd>
+                    </div>
+                    <div class="flex justify-between gap-4 py-1.5 border-b border-forest/5">
+                        <dt data-i18n="recap_pickup" class="text-gray-500 shrink-0">Điểm đón:</dt>
+                        <dd id="recap-val-pickup" class="font-semibold text-forest-dark text-right"></dd>
+                    </div>
+                    <div class="flex justify-between gap-4 py-1.5 border-b border-forest/5">
+                        <dt data-i18n="recap_beer" class="text-gray-500 shrink-0">Bia 0% độ:</dt>
+                        <dd id="recap-val-beer" class="font-semibold text-forest-dark text-right"></dd>
+                    </div>
+                    <div class="flex justify-between gap-4 py-1.5 border-b border-forest/5">
+                        <dt data-i18n="recap_veg" class="text-gray-500 shrink-0">Phần ăn chay:</dt>
+                        <dd id="recap-val-veg" class="font-semibold text-forest-dark text-right"></dd>
+                    </div>
+                    <div id="recap-note-row" class="hidden flex justify-between gap-4 py-1.5">
+                        <dt data-i18n="recap_note" class="text-gray-500 shrink-0">Ghi chú:</dt>
+                        <dd id="recap-val-note" class="font-medium text-forest-dark text-right"></dd>
+                    </div>
+                </dl>
+
+                <button type="button" id="edit-btn" class="w-full py-3.5 bg-cream-dark text-forest border border-forest/30 font-sans text-xs uppercase tracking-[0.15em] font-bold rounded-xl hover:bg-forest hover:text-cream transition-all flex items-center justify-center gap-2">
+                    <span>✏️</span>
+                    <span data-i18n="btn_edit">Chỉnh sửa thông tin</span>
+                </button>
+            </div>
         </section>
 
         <!-- INVITATION & WISHES CTA (FOR OFFLINE + ONLINE GUESTS) -->
@@ -319,8 +366,8 @@
     </main>
 
     <script>
-        // Replace with your deployed Google Apps Script Web App URL for the Shuttle Sheet
         const SHUTTLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbybP4DS06_ktQOfYIiy12qH_ovrbhaF1INAhYk4di20n0nsobdjsIDFcH69dDfPuQw6yQ/exec";
+        const STORAGE_KEY = "vuQuyShuttleReg_v1";
 
         const translations = {
             vi: {
@@ -363,10 +410,21 @@
                 lbl_note: "Ghi chú thêm (nếu có)",
                 ph_note: "VD: Đi cùng 1 người bạn, hơi say xe cần ngồi đầu...",
                 btn_submit: "Chốt Chỗ Lên Xe!",
-                btn_sending: "Đang giữ chỗ...",
-                msg_success: "🎉 Đã chốt chỗ thành công! Hẹn gặp bạn trên xe ngày 13/12 nha!",
-                msg_demo: "🎉 Bản xem trước hoạt động tốt! (Hãy gắn link Google Apps Script để lưu dữ liệu thật về Google Sheet.)",
+                btn_update: "Cập Nhật Thông Tin",
+                btn_cancel_edit: "Hủy chỉnh sửa",
+                btn_sending: "Đang lưu thông tin...",
                 msg_error: "Có lỗi xảy ra, bạn vui lòng thử lại giúp tụi mình nhé!",
+                recap_title: "Đã Chốt Chỗ Thành Công!",
+                recap_sub: "Thông tin của bạn đã được ghi nhận — hẹn gặp bạn ngày 13/12 nhé!",
+                recap_name: "Khách mời:",
+                recap_phone: "SĐT / Zalo:",
+                recap_pickup: "Điểm đón:",
+                recap_beer: "Bia 0% độ:",
+                recap_veg: "Phần ăn chay:",
+                recap_note: "Ghi chú:",
+                yes_label: "Có ✓",
+                no_label: "Không",
+                btn_edit: "Chỉnh sửa thông tin",
                 inv_title: "Xem Thiệp Vu Quy & Gửi Lời Chúc",
                 inv_desc: "Dù bạn nhận thiệp giấy hay thiệp online, ghé qua trang thiệp chính để xem ảnh cưới và lưu lại vài dòng chúc phúc trong Sổ Lưu Bút cho tụi mình nha!",
                 inv_btn: "Mở Thiệp Vu Quy & Sổ Lưu Bút",
@@ -412,10 +470,21 @@
                 lbl_note: "Extra Notes (Optional)",
                 ph_note: "e.g., Coming with a +1, prefer front seat...",
                 btn_submit: "Save My Seat!",
-                btn_sending: "Saving your seat...",
-                msg_success: "🎉 You're on the list! See you on the wedding shuttle on Dec 13!",
-                msg_demo: "🎉 Preview looks great! (Connect your Google Apps Script URL to save live responses to Google Sheets.)",
+                btn_update: "Update Registration",
+                btn_cancel_edit: "Cancel Edit",
+                btn_sending: "Saving...",
                 msg_error: "Something went wrong. Please try again!",
+                recap_title: "You're on the List!",
+                recap_sub: "Your choices are saved — see you on Dec 13!",
+                recap_name: "Guest:",
+                recap_phone: "Mobile / Zalo:",
+                recap_pickup: "Pickup Stop:",
+                recap_beer: "0% Beer:",
+                recap_veg: "Vegetarian Meal:",
+                recap_note: "Note:",
+                yes_label: "Yes ✓",
+                no_label: "No",
+                btn_edit: "Edit Registration",
                 inv_title: "View Vu Quy Invitation & Leave Wishes",
                 inv_desc: "Whether you received a paper or digital invite, visit our online Vu Quy invitation to view our photos and sign our Guestbook!",
                 inv_btn: "Open Vu Quy Invitation & Guestbook",
@@ -427,12 +496,65 @@
             const urlParams = new URLSearchParams(window.location.search);
             const guestName = urlParams.get('to');
             let currentLang = (urlParams.get('lang') || '').toLowerCase() === 'en' ? 'en' : 'vi';
+            let isEditing = false;
+            let isSubmitting = false;
+
+            const formEl = document.getElementById('shuttle-form');
+            const recapEl = document.getElementById('recap-card');
+            const submitBtn = document.getElementById('submit-btn');
+            const cancelEditBtn = document.getElementById('cancel-edit-btn');
+            const errorEl = document.getElementById('form-error');
 
             if (guestName) {
                 const decoded = decodeURIComponent(guestName.replace(/\+/g, ' '));
                 document.getElementById('guest-name').value = decoded;
                 const invLink = document.getElementById('vuquy-invite-link');
                 invLink.href = `https://barry-113.github.io/wedding-invitation/vu-quy/?to=${encodeURIComponent(decoded)}`;
+            }
+
+            function getSavedReg() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY));
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function renderRecap(reg) {
+                const t = translations[currentLang];
+                document.getElementById('recap-val-name').textContent = reg.name;
+                document.getElementById('recap-val-phone').textContent = reg.phone;
+                document.getElementById('recap-val-pickup').textContent = reg.pickup;
+                document.getElementById('recap-val-beer').textContent = reg.nonAlcoholicBeer === 'Yes' ? t.yes_label : t.no_label;
+                document.getElementById('recap-val-veg').textContent = reg.vegetarianMeal === 'Yes' ? t.yes_label : t.no_label;
+                const noteRow = document.getElementById('recap-note-row');
+                if (reg.note) {
+                    document.getElementById('recap-val-note').textContent = reg.note;
+                    noteRow.classList.remove('hidden');
+                } else {
+                    noteRow.classList.add('hidden');
+                }
+                formEl.classList.add('hidden');
+                recapEl.classList.remove('hidden');
+            }
+
+            function showEditForm(reg) {
+                isEditing = true;
+                document.getElementById('guest-name').value = reg.name || '';
+                document.getElementById('guest-phone').value = reg.phone || '';
+                document.querySelectorAll('input[name="pickup"]').forEach(r => {
+                    r.checked = (r.value === reg.pickup);
+                });
+                document.getElementById('pref-beer').checked = (reg.nonAlcoholicBeer === 'Yes');
+                document.getElementById('pref-veg').checked = (reg.vegetarianMeal === 'Yes');
+                document.getElementById('guest-note').value = reg.note || '';
+
+                const t = translations[currentLang];
+                submitBtn.innerHTML = `<span>${t.btn_update}</span>`;
+                cancelEditBtn.classList.remove('hidden');
+                recapEl.classList.add('hidden');
+                formEl.classList.remove('hidden');
+                errorEl.classList.add('hidden');
             }
 
             function applyLanguage(lang) {
@@ -448,58 +570,85 @@
                     if (t[key]) el.setAttribute('placeholder', t[key]);
                 });
                 document.getElementById('lang-toggle-label').textContent = lang === 'vi' ? 'EN' : 'VI';
+                if (isEditing) {
+                    submitBtn.innerHTML = `<span>${t.btn_update}</span>`;
+                } else {
+                    submitBtn.innerHTML = `<span data-i18n="btn_submit">${t.btn_submit}</span>`;
+                }
+                const saved = getSavedReg();
+                if (saved && !recapEl.classList.contains('hidden')) {
+                    renderRecap(saved);
+                }
             }
 
             applyLanguage(currentLang);
+
+            // If user already submitted on this device, show Recap immediately to prevent duplicate submissions
+            const existingReg = getSavedReg();
+            if (existingReg) {
+                renderRecap(existingReg);
+            }
+
             document.getElementById('lang-toggle-btn').addEventListener('click', () => {
                 applyLanguage(currentLang === 'vi' ? 'en' : 'vi');
             });
 
-            document.getElementById('shuttle-form').addEventListener('submit', (e) => {
+            document.getElementById('edit-btn').addEventListener('click', () => {
+                const saved = getSavedReg();
+                if (saved) showEditForm(saved);
+            });
+
+            cancelEditBtn.addEventListener('click', () => {
+                isEditing = false;
+                cancelEditBtn.classList.add('hidden');
+                const saved = getSavedReg();
+                if (saved) renderRecap(saved);
+            });
+
+            formEl.addEventListener('submit', (e) => {
                 e.preventDefault();
+                if (isSubmitting) return;
+                isSubmitting = true;
+                errorEl.classList.add('hidden');
+
                 const t = translations[currentLang];
-                const btn = document.getElementById('submit-btn');
-                const feedback = document.getElementById('form-feedback');
+                const existing = getSavedReg();
+                const regId = (existing && existing.id) ? existing.id : ("reg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6));
                 const selectedPickup = document.querySelector('input[name="pickup"]:checked');
 
-                const payload = new URLSearchParams({
+                const regData = {
+                    id: regId,
+                    action: isEditing ? 'update' : 'add',
                     name: document.getElementById('guest-name').value.trim(),
                     phone: document.getElementById('guest-phone').value.trim(),
                     pickup: selectedPickup ? selectedPickup.value : '',
                     nonAlcoholicBeer: document.getElementById('pref-beer').checked ? 'Yes' : 'No',
                     vegetarianMeal: document.getElementById('pref-veg').checked ? 'Yes' : 'No',
                     note: document.getElementById('guest-note').value.trim()
-                });
+                };
 
-                btn.disabled = true;
-                btn.innerHTML = `<span>${t.btn_sending}</span>`;
-
-                if (!SHUTTLE_SHEET_URL) {
-                    setTimeout(() => {
-                        feedback.textContent = t.msg_demo;
-                        feedback.className = 'p-4 rounded-xl text-center text-sm font-sans bg-forest/10 text-forest font-medium border border-forest/20';
-                        btn.disabled = false;
-                        btn.innerHTML = `<span data-i18n="btn_submit">${t.btn_submit}</span>`;
-                    }, 400);
-                    return;
-                }
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<span>${t.btn_sending}</span>`;
 
                 fetch(SHUTTLE_SHEET_URL, {
                     method: 'POST',
                     mode: 'no-cors',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: payload
+                    body: new URLSearchParams(regData)
                 }).then(() => {
-                    feedback.textContent = t.msg_success;
-                    feedback.className = 'p-4 rounded-xl text-center text-sm font-sans bg-forest/10 text-forest font-medium border border-forest/20';
-                    document.getElementById('shuttle-form').reset();
-                    btn.disabled = false;
-                    btn.innerHTML = `<span data-i18n="btn_submit">${t.btn_submit}</span>`;
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(regData));
+                    isEditing = false;
+                    isSubmitting = false;
+                    submitBtn.disabled = false;
+                    cancelEditBtn.classList.add('hidden');
+                    renderRecap(regData);
+                    document.getElementById('form-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }).catch(() => {
-                    feedback.textContent = t.msg_error;
-                    feedback.className = 'p-4 rounded-xl text-center text-sm font-sans bg-red-50 text-red-700 font-medium border border-red-200';
-                    btn.disabled = false;
-                    btn.innerHTML = `<span data-i18n="btn_submit">${t.btn_submit}</span>`;
+                    isSubmitting = false;
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<span>${isEditing ? t.btn_update : t.btn_submit}</span>`;
+                    errorEl.textContent = t.msg_error;
+                    errorEl.classList.remove('hidden');
                 });
             });
         });
