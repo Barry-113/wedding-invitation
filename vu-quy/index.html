@@ -188,7 +188,7 @@
             <p data-i18n="rec_join" class="font-sans text-[13px] text-gray-600 mb-10 pb-8 border-b border-forest/10">Đến dự tiệc chung vui cùng gia đình</p>
 
             <p data-i18n="rec_at" class="font-sans text-[11px] uppercase tracking-widest text-gray-500 mb-3">Tiệc cưới sẽ diễn ra vào lúc:</p>
-            <p class="font-serif text-4xl font-bold text-forest mb-6 drop-shadow-sm">5:00 PM</p>
+            <p class="font-serif text-4xl font-bold text-forest mb-6 drop-shadow-sm">5:30 PM</p>
             
             <div class="flex items-center justify-center gap-4 text-forest font-serif font-bold text-2xl mb-4">
                 <span data-i18n="day_sun">Chủ Nhật</span>
@@ -198,8 +198,8 @@
             <p data-i18n="lunar_dec13" class="font-sans text-sm text-gray-600 mb-8">2026 (Tức ngày 5 tháng 11 năm Bính Ngọ)</p>
             
             <div class="flex justify-center gap-12 font-sans text-[11px] uppercase tracking-wider text-gray-600 mb-10 border-y border-forest/10 py-5 max-w-sm mx-auto">
-                <div><span data-i18n="welcome_guests">Đón Khách:</span><br><span class="text-forest font-bold text-lg mt-1 block">5:00 PM</span></div>
-                <div><span data-i18n="dinner_begins">Khai Tiệc:</span><br><span class="text-forest font-bold text-lg mt-1 block">5:30 PM</span></div>
+                <div><span data-i18n="welcome_guests">Đón Khách:</span><br><span class="text-forest font-bold text-lg mt-1 block">5:30 PM</span></div>
+                <div><span data-i18n="dinner_begins">Khai Tiệc:</span><br><span class="text-forest font-bold text-lg mt-1 block">6:00 PM</span></div>
             </div>
             
             <!-- LỊCH THÁNG -->
@@ -267,9 +267,14 @@
             <div class="max-w-lg mx-auto rounded-2xl overflow-hidden shadow-lg border border-forest/20 mb-8 h-72">
                 <iframe src="https://maps.google.com/maps?q=Nh%C3%A0%20H%C3%A0ng%20Ti%E1%BB%87c%20C%C6%B0%E1%BB%9Bi%20C%C3%B4%20Na%2C%2091%2F1%20V%C3%B5%20V%C4%83n%20M%C3%A9n%2C%20Long%20B%C3%ACnh%2C%20%C4%90%E1%BB%93ng%20Nai&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
             </div>
-            <a href="https://maps.app.goo.gl/jVfp6FkagxZA2Fqg6?g_st=ic" target="_blank" class="font-sans inline-flex items-center justify-center px-10 py-3 bg-forest text-cream text-[11px] uppercase tracking-[0.2em] font-bold rounded-full shadow-md hover:bg-forest-light transition-all mb-4">
-                <span data-i18n="open_map">Mở Bản Đồ</span>
-            </a>
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
+                <a href="https://maps.app.goo.gl/jVfp6FkagxZA2Fqg6?g_st=ic" target="_blank" class="font-sans inline-flex items-center justify-center px-8 py-3 bg-forest text-cream text-[11px] uppercase tracking-[0.2em] font-bold rounded-full shadow-md hover:bg-forest-light transition-all">
+                    <span data-i18n="open_map">Mở Bản Đồ</span>
+                </a>
+                <a href="shuttle/" class="font-sans inline-flex items-center justify-center gap-1.5 px-8 py-3 bg-cream-dark text-forest border border-forest/30 text-[11px] uppercase tracking-[0.18em] font-bold rounded-full shadow-sm hover:bg-forest hover:text-cream transition-all">
+                    <span>🚌</span><span data-i18n="book_shuttle">Đăng Ký Xe Đưa Đón</span>
+                </a>
+            </div>
         </section>
 
         <!-- GUESTBOOK -->
@@ -407,6 +412,7 @@
                     venue_type: "NHÀ HÀNG TIỆC CƯỚI",
                     venue_address: "91/1 Võ Văn Mén<br>Phường Long Bình - Đồng Nai",
                     open_map: "Mở Bản Đồ",
+                    book_shuttle: "Đăng Ký Xe Đưa Đón",
                     gb_title: "Sổ Lưu Bút",
                     gb_name_ph: "Nhập tên*",
                     gb_msg_ph: "Nhập lời chúc*",
@@ -462,6 +468,7 @@
                     venue_type: "WEDDING RESTAURANT",
                     venue_address: "91/1 Vo Van Men Street<br>Long Binh Ward, Dong Nai",
                     open_map: "Open in Maps",
+                    book_shuttle: "Book Wedding Shuttle",
                     gb_title: "Guestbook",
                     gb_name_ph: "Your name*",
                     gb_msg_ph: "Write your wishes*",
