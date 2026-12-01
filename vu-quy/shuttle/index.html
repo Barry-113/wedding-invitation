@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xe Đưa Đón Tiệc Vu Quy - Thanh Vân & Quang Huy (13/12/2026)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: { DEFAULT: '#113821', dark: '#0B2616', light: '#1A4D2E' },
+                        cream: { DEFAULT: '#FDF9F0', dark: '#F5EEDC', light: '#FFFFFF' },
+                        gold: { DEFAULT: '#D4AF37', light: '#F3E5AB' }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        cursive: ['"Dancing Script"', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { -webkit-font-smoothing: antialiased; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FDF9F0; }
+        ::-webkit-scrollbar-thumb { background: #113821; border-radius: 3px; }
+        .pickup-radio:checked + .pickup-card {
+            border-color: #113821;
+            background-color: #F5EEDC;
+            box-shadow: 0 4px 14px rgba(17, 56, 33, 0.12);
+        }
+        .pickup-radio:checked + .pickup-card .radio-dot {
+            border-color: #113821;
+            background-color: #113821;
+            box-shadow: inset 0 0 0 3px #FDF9F0;
+        }
+        .pref-checkbox:checked + .pref-card {
+            border-color: #113821;
+            background-color: #F5EEDC;
+        }
+        .pref-checkbox:checked + .pref-card .check-box {
+            background-color: #113821;
+            border-color: #113821;
+            color: #FDF9F0;
+        }
+        .pref-checkbox:not(:checked) + .pref-card .check-box svg {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="bg-cream text-forest-dark font-sans antialiased selection:bg-forest selection:text-cream">
+
+    <!-- LANGUAGE TOGGLE BUTTON (VI / EN) -->
+    <button id="lang-toggle-btn" type="button" class="fixed top-4 right-4 z-50 flex items-center gap-1.5 px-3.5 py-1.5 bg-forest/95 backdrop-blur-md text-cream border border-gold/50 rounded-full text-xs font-sans font-semibold tracking-wider shadow-lg hover:bg-forest-light hover:scale-105 active:scale-95 transition-all" aria-label="Switch Language">
+        <span>🌐</span>
+        <span id="lang-toggle-label">EN</span>
+    </button>
+
+    <main class="max-w-[680px] mx-auto min-h-screen bg-cream shadow-2xl relative overflow-hidden">
+
+        <!-- HERO HEADER -->
+        <section class="relative bg-forest text-cream pt-12 pb-12 px-6 text-center rounded-b-[40px] shadow-md overflow-hidden">
+            <div class="absolute inset-0 opacity-5 pointer-events-none flex flex-wrap gap-10 items-center justify-center overflow-hidden text-6xl select-none">
+                <span>囍</span><span>囍</span><span>囍</span><span>囍</span><span>囍</span>
+            </div>
+            <div class="relative z-10">
+                <p data-i18n="hero_badge" class="inline-block px-4 py-1 rounded-full bg-cream/10 border border-gold/40 text-gold text-[11px] font-semibold uppercase tracking-[0.2em] mb-4">
+                    Xe Đưa Đón Tiệc Vu Quy · 13.12.2026
+                </p>
+                <h1 data-i18n="hero_title" class="font-serif text-4xl md:text-5xl font-bold tracking-wide text-cream mb-3">
+                    Lên Xe Đi Ăn Cưới Thôi!
+                </h1>
+                <p data-i18n="hero_sub" class="font-sans text-sm text-cream/85 max-w-md mx-auto leading-relaxed mb-5">
+                    Đường xa kẹt xe cứ để Thanh Vân &amp; Quang Huy lo — bạn chỉ cần lên đồ thật xinh, mang bụng thật đói và chốt trạm đón bên dưới nha! ✨
+                </p>
+                <div class="inline-flex items-center gap-2 text-xs text-gold-light/90 bg-forest-dark/50 px-4 py-2 rounded-xl border border-cream/15">
+                    <span>📍</span>
+                    <span data-i18n="hero_venue">Nhà Hàng Tiệc Cưới Cô Na · Long Bình, Đồng Nai</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE SECTION -->
+        <section class="py-10 px-6 border-b border-forest/10">
+            <div class="text-center mb-8">
+                <div class="inline-block border-b-[1.5px] border-forest pb-1.5">
+                    <h2 data-i18n="tl_heading" class="font-serif text-2xl font-bold tracking-[0.12em] uppercase text-forest">
+                        Lịch Trình Chủ Nhật · 13/12/2026
+                    </h2>
+                </div>
+                <p data-i18n="tl_note" class="font-sans text-xs text-gray-600 mt-3 max-w-md mx-auto">
+                    Nhờ bạn có mặt trước giờ khởi hành 5–10 phút để bác tài điểm danh đủ quân số nhé!
+                </p>
+            </div>
+
+            <div class="max-w-md mx-auto relative pl-7 space-y-5 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-forest/20">
+                <!-- Stop 1 -->
+                <div class="relative">
+                    <span class="absolute -left-7 top-1.5 w-6 h-6 rounded-full bg-forest text-gold text-[11px] font-bold flex items-center justify-center shadow">1</span>
+                    <div class="p-4 rounded-2xl bg-white border border-forest/15 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="font-sans text-xs font-bold uppercase tracking-wider text-forest bg-gold/25 px-2.5 py-0.5 rounded-full">15:30 – 15:45</span>
+                            <a href="https://maps.app.goo.gl/22kJNZphqVU5jt1D9?g_st=ic" target="_blank" rel="noopener" data-i18n="map_link" class="text-[11px] font-semibold text-forest underline hover:text-gold transition-colors">Xem bản đồ ↗</a>
+                        </div>
+                        <p data-i18n="stop1_title" class="font-serif text-xl font-bold text-forest-dark">Trạm 1: Thảo Cầm Viên</p>
+                        <p data-i18n="stop1_desc" class="font-sans text-xs text-gray-600 mt-0.5">Tập trung từ 15:30 · Xe lăn bánh đúng 15:45</p>
+                    </div>
+                </div>
+
+                <!-- Stop 2 -->
+                <div class="relative">
+                    <span class="absolute -left-7 top-1.5 w-6 h-6 rounded-full bg-forest text-gold text-[11px] font-bold flex items-center justify-center shadow">2</span>
+                    <div class="p-4 rounded-2xl bg-white border border-forest/15 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="font-sans text-xs font-bold uppercase tracking-wider text-forest bg-gold/25 px-2.5 py-0.5 rounded-full">16:10 – 16:15</span>
+                            <a href="https://maps.app.goo.gl/tgAcouAPPCMykgVt9?g_st=ic" target="_blank" rel="noopener" data-i18n="map_link" class="text-[11px] font-semibold text-forest underline hover:text-gold transition-colors">Xem bản đồ ↗</a>
+                        </div>
+                        <p data-i18n="stop2_title" class="font-serif text-xl font-bold text-forest-dark">Trạm 2: Cầu vượt vào ga Metro Thủ Đức</p>
+                        <p data-i18n="stop2_desc" class="font-sans text-xs text-gray-600 mt-0.5">Đường Song Hành, gần Co.opmart Thủ Đức · Khởi hành 16:15</p>
+                    </div>
+                </div>
+
+                <!-- Stop 3 -->
+                <div class="relative">
+                    <span class="absolute -left-7 top-1.5 w-6 h-6 rounded-full bg-forest text-gold text-[11px] font-bold flex items-center justify-center shadow">3</span>
+                    <div class="p-4 rounded-2xl bg-white border border-forest/15 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="font-sans text-xs font-bold uppercase tracking-wider text-forest bg-gold/25 px-2.5 py-0.5 rounded-full">16:30 – 16:35</span>
+                            <a href="https://maps.app.goo.gl/4M8aS4k3uwikNXaV8?g_st=ic" target="_blank" rel="noopener" data-i18n="map_link" class="text-[11px] font-semibold text-forest underline hover:text-gold transition-colors">Xem bản đồ ↗</a>
+                        </div>
+                        <p data-i18n="stop3_title" class="font-serif text-xl font-bold text-forest-dark">Trạm 3: Suối Tiên</p>
+                        <p data-i18n="stop3_desc" class="font-sans text-xs text-gray-600 mt-0.5">Chặng cuối trước khi thẳng tiến Đồng Nai · Khởi hành 16:35</p>
+                    </div>
+                </div>
+
+                <!-- Arrive & Welcome -->
+                <div class="relative">
+                    <span class="absolute -left-7 top-1.5 w-6 h-6 rounded-full bg-gold text-forest-dark text-xs font-bold flex items-center justify-center shadow">🥂</span>
+                    <div class="p-4 rounded-2xl bg-cream-dark/70 border border-gold/40 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="font-sans text-xs font-bold uppercase tracking-wider text-cream bg-forest px-2.5 py-0.5 rounded-full">17:15 → 17:30</span>
+                            <a href="https://maps.app.goo.gl/jVfp6FkagxZA2Fqg6?g_st=ic" target="_blank" rel="noopener" data-i18n="map_link" class="text-[11px] font-semibold text-forest underline hover:text-gold transition-colors">Xem bản đồ ↗</a>
+                        </div>
+                        <p data-i18n="arrive_title" class="font-serif text-xl font-bold text-forest-dark">Đến Nơi &amp; Đón Khách (17:30)</p>
+                        <p data-i18n="arrive_desc" class="font-sans text-xs text-gray-700 mt-0.5">Xe cập bến Nhà Hàng Cô Na lúc ~17:15 — vừa kịp tút tát và chụp ảnh check-in!</p>
+                    </div>
+                </div>
+
+                <!-- Dinner -->
+                <div class="relative">
+                    <span class="absolute -left-7 top-1.5 w-6 h-6 rounded-full bg-forest-dark text-gold text-xs font-bold flex items-center justify-center shadow">🎉</span>
+                    <div class="p-4 rounded-2xl bg-forest text-cream shadow-md">
+                        <span class="font-sans text-xs font-bold uppercase tracking-wider text-forest-dark bg-gold px-2.5 py-0.5 rounded-full">18:00</span>
+                        <p data-i18n="dinner_title" class="font-serif text-xl font-bold text-cream mt-1.5">Khai Tiệc</p>
+                        <p data-i18n="dinner_desc" class="font-sans text-xs text-cream/85 mt-0.5">Chính thức nhập tiệc chung vui cùng Thanh Vân &amp; Quang Huy!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTRATION FORM -->
+        <section class="py-10 px-6 bg-cream-dark/25 border-b border-forest/10">
+            <div class="text-center mb-8">
+                <div class="inline-block border-b-[1.5px] border-forest pb-1.5">
+                    <h2 data-i18n="form_heading" class="font-serif text-2xl font-bold tracking-[0.12em] uppercase text-forest">
+                        Chốt Chỗ &amp; Yêu Cầu Riêng
+                    </h2>
+                </div>
+                <p data-i18n="form_sub" class="font-sans text-xs text-gray-600 mt-3 max-w-md mx-auto">
+                    Điền nhanh 30 giây để tụi mình xếp xe rộng rãi và chuẩn bị đúng gu ăn uống cho bạn nha!
+                </p>
+            </div>
+
+            <form id="shuttle-form" class="max-w-md mx-auto space-y-6">
+                <!-- Name & Phone -->
+                <div class="space-y-4">
+                    <div>
+                        <label for="guest-name" data-i18n="lbl_name" class="block font-sans text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Tên của bạn *</label>
+                        <input type="text" id="guest-name" name="name" required data-i18n-placeholder="ph_name" placeholder="Tên hoặc biệt danh để bác tài gọi điểm danh" class="w-full px-4 py-3.5 bg-white border border-forest/20 rounded-xl font-sans text-sm focus:outline-none focus:border-forest text-forest-dark shadow-sm">
+                    </div>
+                    <div>
+                        <label for="guest-phone" data-i18n="lbl_phone" class="block font-sans text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Số điện thoại / Zalo *</label>
+                        <input type="tel" id="guest-phone" name="phone" required data-i18n-placeholder="ph_phone" placeholder="VD: 090x xxx xxx (hứa chỉ nhắn khi xe tới!)" class="w-full px-4 py-3.5 bg-white border border-forest/20 rounded-xl font-sans text-sm focus:outline-none focus:border-forest text-forest-dark shadow-sm">
+                    </div>
+                </div>
+
+                <!-- Pickup Location Options -->
+                <div>
+                    <p data-i18n="lbl_pickup" class="font-sans text-xs font-bold uppercase tracking-wider text-forest mb-2.5">Chọn điểm đón xe *</p>
+                    <div class="space-y-2.5">
+                        <label class="block cursor-pointer">
+                            <input type="radio" name="pickup" value="Thảo Cầm Viên (15:30 - 15:45)" required class="sr-only pickup-radio">
+                            <div class="pickup-card flex items-start gap-3 p-3.5 bg-white border border-forest/20 rounded-xl transition-all hover:border-forest/50">
+                                <span class="radio-dot mt-1 w-4 h-4 rounded-full border-2 border-forest/40 shrink-0 transition-all"></span>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span data-i18n="opt_stop1" class="font-sans text-sm font-semibold text-forest-dark">🦁 Thảo Cầm Viên</span>
+                                        <span class="text-[11px] font-bold text-forest bg-gold/25 px-2 py-0.5 rounded-full">15:30 – 15:45</span>
+                                    </div>
+                                    <a href="https://maps.app.goo.gl/22kJNZphqVU5jt1D9?g_st=ic" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-i18n="open_pin" class="inline-block text-[11px] text-forest/80 underline mt-1">Mở vị trí Google Maps ↗</a>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="block cursor-pointer">
+                            <input type="radio" name="pickup" value="Cầu vượt ga Metro Thủ Đức (16:10 - 16:15)" class="sr-only pickup-radio">
+                            <div class="pickup-card flex items-start gap-3 p-3.5 bg-white border border-forest/20 rounded-xl transition-all hover:border-forest/50">
+                                <span class="radio-dot mt-1 w-4 h-4 rounded-full border-2 border-forest/40 shrink-0 transition-all"></span>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span data-i18n="opt_stop2" class="font-sans text-sm font-semibold text-forest-dark">🚇 Cầu vượt vào ga Metro Thủ Đức</span>
+                                        <span class="text-[11px] font-bold text-forest bg-gold/25 px-2 py-0.5 rounded-full">16:10 – 16:15</span>
+                                    </div>
+                                    <p data-i18n="opt_stop2_sub" class="text-[11px] text-gray-600 mt-0.5">Đường Song Hành, gần Co.opmart Thủ Đức</p>
+                                    <a href="https://maps.app.goo.gl/tgAcouAPPCMykgVt9?g_st=ic" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-i18n="open_pin" class="inline-block text-[11px] text-forest/80 underline mt-0.5">Mở vị trí Google Maps ↗</a>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="block cursor-pointer">
+                            <input type="radio" name="pickup" value="Suối Tiên (16:30 - 16:35)" class="sr-only pickup-radio">
+                            <div class="pickup-card flex items-start gap-3 p-3.5 bg-white border border-forest/20 rounded-xl transition-all hover:border-forest/50">
+                                <span class="radio-dot mt-1 w-4 h-4 rounded-full border-2 border-forest/40 shrink-0 transition-all"></span>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span data-i18n="opt_stop3" class="font-sans text-sm font-semibold text-forest-dark">🎢 Suối Tiên</span>
+                                        <span class="text-[11px] font-bold text-forest bg-gold/25 px-2 py-0.5 rounded-full">16:30 – 16:35</span>
+                                    </div>
+                                    <a href="https://maps.app.goo.gl/4M8aS4k3uwikNXaV8?g_st=ic" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-i18n="open_pin" class="inline-block text-[11px] text-forest/80 underline mt-1">Mở vị trí Google Maps ↗</a>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="block cursor-pointer">
+                            <input type="radio" name="pickup" value="Tự túc di chuyển" class="sr-only pickup-radio">
+                            <div class="pickup-card flex items-start gap-3 p-3.5 bg-white border border-forest/20 rounded-xl transition-all hover:border-forest/50">
+                                <span class="radio-dot mt-1 w-4 h-4 rounded-full border-2 border-forest/40 shrink-0 transition-all"></span>
+                                <div class="flex-1">
+                                    <span data-i18n="opt_self" class="font-sans text-sm font-semibold text-forest-dark">🚗 Mình tự túc di chuyển</span>
+                                    <p data-i18n="opt_self_sub" class="text-[11px] text-gray-600 mt-0.5">Không cần xe đưa đón, chỉ báo yêu cầu đồ uống / món ăn bên dưới</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Special Requests Checkboxes -->
+                <div>
+                    <p data-i18n="lbl_prefs" class="font-sans text-xs font-bold uppercase tracking-wider text-forest mb-2.5">Yêu cầu đặc biệt tại tiệc (tùy chọn)</p>
+                    <div class="space-y-2.5">
+                        <label class="block cursor-pointer">
+                            <input type="checkbox" id="pref-beer" name="nonAlcoholicBeer" class="sr-only pref-checkbox">
+                            <div class="pref-card flex items-start gap-3 p-3.5 bg-white border border-forest/20 rounded-xl transition-all hover:border-forest/50">
+                                <span class="check-box mt-0.5 w-5 h-5 rounded-md border-2 border-forest/40 flex items-center justify-center shrink-0 transition-all">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                                </span>
+                                <div>
+                                    <span data-i18n="pref_beer_title" class="block font-sans text-sm font-semibold text-forest-dark">🍺 Mình uống bia không cồn (0% độ)</span>
+                                    <span data-i18n="pref_beer_sub" class="block text-[11px] text-gray-600 mt-0.5">Vẫn "dzô" hết mình mà vẫn tỉnh táo 100%!</span>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="block cursor-pointer">
+                            <input type="checkbox" id="pref-veg" name="vegetarianMeal" class="sr-only pref-checkbox">
+                            <div class="pref-card flex items-start gap-3 p-3.5 bg-white border border-forest/20 rounded-xl transition-all hover:border-forest/50">
+                                <span class="check-box mt-0.5 w-5 h-5 rounded-md border-2 border-forest/40 flex items-center justify-center shrink-0 transition-all">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                                </span>
+                                <div>
+                                    <span data-i18n="pref_veg_title" class="block font-sans text-sm font-semibold text-forest-dark">🥗 Mình dùng phần ăn chay</span>
+                                    <span data-i18n="pref_veg_sub" class="block text-[11px] text-gray-600 mt-0.5">Tụi mình sẽ báo nhà hàng chuẩn bị riêng mâm chay thanh đạm cho bạn.</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Optional Note -->
+                <div>
+                    <label for="guest-note" data-i18n="lbl_note" class="block font-sans text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Ghi chú thêm (nếu có)</label>
+                    <textarea id="guest-note" name="note" rows="2" data-i18n-placeholder="ph_note" placeholder="VD: Đi cùng 1 người bạn, hơi say xe cần ngồi đầu..." class="w-full px-4 py-3 bg-white border border-forest/20 rounded-xl font-sans text-sm focus:outline-none focus:border-forest text-forest-dark resize-none shadow-sm"></textarea>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" id="submit-btn" class="w-full py-4 bg-forest text-cream font-sans text-xs uppercase tracking-[0.2em] font-bold rounded-xl shadow-lg hover:bg-forest-light active:scale-[0.99] transition-all">
+                    <span data-i18n="btn_submit">Chốt Chỗ Lên Xe!</span>
+                </button>
+
+                <div id="form-feedback" class="hidden p-4 rounded-xl text-center text-sm font-sans"></div>
+            </form>
+        </section>
+
+        <!-- INVITATION & WISHES CTA (FOR OFFLINE + ONLINE GUESTS) -->
+        <section class="py-10 px-6 text-center bg-cream">
+            <div class="max-w-md mx-auto p-6 rounded-2xl bg-forest text-cream shadow-xl border border-gold/30">
+                <div class="font-serif text-3xl text-gold mb-2">囍</div>
+                <h3 data-i18n="inv_title" class="font-serif text-2xl font-bold mb-2">Xem Thiệp Vu Quy &amp; Gửi Lời Chúc</h3>
+                <p data-i18n="inv_desc" class="font-sans text-xs text-cream/85 leading-relaxed mb-5">
+                    Dù bạn nhận thiệp giấy hay thiệp online, ghé qua trang thiệp chính để xem ảnh cưới và lưu lại vài dòng chúc phúc trong Sổ Lưu Bút cho tụi mình nha!
+                </p>
+                <a id="vuquy-invite-link" href="https://barry-113.github.io/wedding-invitation/vu-quy/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-7 py-3 bg-cream text-forest font-sans text-xs uppercase tracking-[0.15em] font-bold rounded-full shadow-md hover:bg-gold hover:text-forest-dark transition-all">
+                    <span>💌</span>
+                    <span data-i18n="inv_btn">Mở Thiệp Vu Quy &amp; Sổ Lưu Bút</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-forest-dark text-cream text-center py-10 px-6">
+            <p class="font-cursive text-3xl text-gold mb-2">Thanh Vân &amp; Quang Huy</p>
+            <p data-i18n="footer_line" class="font-sans text-[11px] uppercase tracking-[0.25em] text-cream/65">Hẹn gặp bạn trên chuyến xe hạnh phúc · 13/12/2026</p>
+        </footer>
+    </main>
+
+    <script>
+        // Replace with your deployed Google Apps Script Web App URL for the Shuttle Sheet
+        const SHUTTLE_SHEET_URL = "";
+
+        const translations = {
+            vi: {
+                hero_badge: "Xe Đưa Đón Tiệc Vu Quy · 13.12.2026",
+                hero_title: "Lên Xe Đi Ăn Cưới Thôi!",
+                hero_sub: "Đường xa kẹt xe cứ để Thanh Vân & Quang Huy lo — bạn chỉ cần lên đồ thật xinh, mang bụng thật đói và chốt trạm đón bên dưới nha! ✨",
+                hero_venue: "Nhà Hàng Tiệc Cưới Cô Na · Long Bình, Đồng Nai",
+                tl_heading: "Lịch Trình Chủ Nhật · 13/12/2026",
+                tl_note: "Nhờ bạn có mặt trước giờ khởi hành 5–10 phút để bác tài điểm danh đủ quân số nhé!",
+                map_link: "Xem bản đồ ↗",
+                stop1_title: "Trạm 1: Thảo Cầm Viên",
+                stop1_desc: "Tập trung từ 15:30 · Xe lăn bánh đúng 15:45",
+                stop2_title: "Trạm 2: Cầu vượt vào ga Metro Thủ Đức",
+                stop2_desc: "Đường Song Hành, gần Co.opmart Thủ Đức · Khởi hành 16:15",
+                stop3_title: "Trạm 3: Suối Tiên",
+                stop3_desc: "Chặng cuối trước khi thẳng tiến Đồng Nai · Khởi hành 16:35",
+                arrive_title: "Đến Nơi & Đón Khách (17:30)",
+                arrive_desc: "Xe cập bến Nhà Hàng Cô Na lúc ~17:15 — vừa kịp tút tát và chụp ảnh check-in!",
+                dinner_title: "Khai Tiệc",
+                dinner_desc: "Chính thức nhập tiệc chung vui cùng Thanh Vân & Quang Huy!",
+                form_heading: "Chốt Chỗ & Yêu Cầu Riêng",
+                form_sub: "Điền nhanh 30 giây để tụi mình xếp xe rộng rãi và chuẩn bị đúng gu ăn uống cho bạn nha!",
+                lbl_name: "Tên của bạn *",
+                ph_name: "Tên hoặc biệt danh để bác tài gọi điểm danh",
+                lbl_phone: "Số điện thoại / Zalo *",
+                ph_phone: "VD: 090x xxx xxx (hứa chỉ nhắn khi xe tới!)",
+                lbl_pickup: "Chọn điểm đón xe *",
+                opt_stop1: "🦁 Thảo Cầm Viên",
+                opt_stop2: "🚇 Cầu vượt vào ga Metro Thủ Đức",
+                opt_stop2_sub: "Đường Song Hành, gần Co.opmart Thủ Đức",
+                opt_stop3: "🎢 Suối Tiên",
+                opt_self: "🚗 Mình tự túc di chuyển",
+                opt_self_sub: "Không cần xe đưa đón, chỉ báo yêu cầu đồ uống / món ăn bên dưới",
+                open_pin: "Mở vị trí Google Maps ↗",
+                lbl_prefs: "Yêu cầu đặc biệt tại tiệc (tùy chọn)",
+                pref_beer_title: "🍺 Mình uống bia không cồn (0% độ)",
+                pref_beer_sub: "Vẫn \"dzô\" hết mình mà vẫn tỉnh táo 100%!",
+                pref_veg_title: "🥗 Mình dùng phần ăn chay",
+                pref_veg_sub: "Tụi mình sẽ báo nhà hàng chuẩn bị riêng mâm chay thanh đạm cho bạn.",
+                lbl_note: "Ghi chú thêm (nếu có)",
+                ph_note: "VD: Đi cùng 1 người bạn, hơi say xe cần ngồi đầu...",
+                btn_submit: "Chốt Chỗ Lên Xe!",
+                btn_sending: "Đang giữ chỗ...",
+                msg_success: "🎉 Đã chốt chỗ thành công! Hẹn gặp bạn trên xe ngày 13/12 nha!",
+                msg_demo: "🎉 Bản xem trước hoạt động tốt! (Hãy gắn link Google Apps Script để lưu dữ liệu thật về Google Sheet.)",
+                msg_error: "Có lỗi xảy ra, bạn vui lòng thử lại giúp tụi mình nhé!",
+                inv_title: "Xem Thiệp Vu Quy & Gửi Lời Chúc",
+                inv_desc: "Dù bạn nhận thiệp giấy hay thiệp online, ghé qua trang thiệp chính để xem ảnh cưới và lưu lại vài dòng chúc phúc trong Sổ Lưu Bút cho tụi mình nha!",
+                inv_btn: "Mở Thiệp Vu Quy & Sổ Lưu Bút",
+                footer_line: "Hẹn gặp bạn trên chuyến xe hạnh phúc · 13/12/2026"
+            },
+            en: {
+                hero_badge: "Vu Quy Wedding Shuttle · Dec 13, 2026",
+                hero_title: "Hop On the Wedding Shuttle!",
+                hero_sub: "Leave the traffic to Thanh Vân & Quang Huy — just dress up, bring your appetite, and pick your stop below! ✨",
+                hero_venue: "Cô Na Wedding Restaurant · Long Bình, Đồng Nai",
+                tl_heading: "Sunday Schedule · Dec 13, 2026",
+                tl_note: "Please arrive 5–10 minutes before departure so our driver can do a quick headcount!",
+                map_link: "View Map ↗",
+                stop1_title: "Stop 1: Saigon Zoo (Thảo Cầm Viên)",
+                stop1_desc: "Boarding from 3:30 PM · Departs sharp at 3:45 PM",
+                stop2_title: "Stop 2: Thủ Đức Metro Station Overpass",
+                stop2_desc: "Song Hành St., near Co.opmart Thủ Đức · Departs 4:15 PM",
+                stop3_title: "Stop 3: Suối Tiên Theme Park",
+                stop3_desc: "Final pickup before heading to Đồng Nai · Departs 4:35 PM",
+                arrive_title: "Arrival & Welcome Guests (5:30 PM)",
+                arrive_desc: "Shuttle arrives at Cô Na around 5:15 PM — plenty of time for photos!",
+                dinner_title: "Dinner Begins",
+                dinner_desc: "Let's raise our glasses and celebrate with Thanh Vân & Quang Huy!",
+                form_heading: "Reserve Your Seat & Preferences",
+                form_sub: "Takes 30 seconds so we can save you a comfy seat and prep your food & drinks!",
+                lbl_name: "Your Name *",
+                ph_name: "Name or nickname for our shuttle roll call",
+                lbl_phone: "Mobile / Zalo Number *",
+                ph_phone: "e.g., 090x xxx xxx (no spam, promise!)",
+                lbl_pickup: "Choose Your Pickup Stop *",
+                opt_stop1: "🦁 Saigon Zoo (Thảo Cầm Viên)",
+                opt_stop2: "🚇 Thủ Đức Metro Station Overpass",
+                opt_stop2_sub: "Song Hành St., near Co.opmart Thủ Đức",
+                opt_stop3: "🎢 Suối Tiên Theme Park",
+                opt_self: "🚗 I'll arrange my own transport",
+                opt_self_sub: "No shuttle needed — just sharing my meal/drink preferences below",
+                open_pin: "Open in Google Maps ↗",
+                lbl_prefs: "Special Party Requests (Optional)",
+                pref_beer_title: "🍺 Non-alcoholic beer (0% ABV)",
+                pref_beer_sub: "All the cheers, zero hangover!",
+                pref_veg_title: "🥗 Vegetarian meal",
+                pref_veg_sub: "We'll ask the restaurant to prepare a dedicated vegetarian menu for you.",
+                lbl_note: "Extra Notes (Optional)",
+                ph_note: "e.g., Coming with a +1, prefer front seat...",
+                btn_submit: "Save My Seat!",
+                btn_sending: "Saving your seat...",
+                msg_success: "🎉 You're on the list! See you on the wedding shuttle on Dec 13!",
+                msg_demo: "🎉 Preview looks great! (Connect your Google Apps Script URL to save live responses to Google Sheets.)",
+                msg_error: "Something went wrong. Please try again!",
+                inv_title: "View Vu Quy Invitation & Leave Wishes",
+                inv_desc: "Whether you received a paper or digital invite, visit our online Vu Quy invitation to view our photos and sign our Guestbook!",
+                inv_btn: "Open Vu Quy Invitation & Guestbook",
+                footer_line: "See you on the celebration shuttle · Dec 13, 2026"
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestName = urlParams.get('to');
+            let currentLang = (urlParams.get('lang') || '').toLowerCase() === 'en' ? 'en' : 'vi';
+
+            if (guestName) {
+                const decoded = decodeURIComponent(guestName.replace(/\+/g, ' '));
+                document.getElementById('guest-name').value = decoded;
+                const invLink = document.getElementById('vuquy-invite-link');
+                invLink.href = `https://barry-113.github.io/wedding-invitation/vu-quy/?to=${encodeURIComponent(decoded)}`;
+            }
+
+            function applyLanguage(lang) {
+                currentLang = lang;
+                const t = translations[lang];
+                document.documentElement.lang = lang;
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (t[key]) el.textContent = t[key];
+                });
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    if (t[key]) el.setAttribute('placeholder', t[key]);
+                });
+                document.getElementById('lang-toggle-label').textContent = lang === 'vi' ? 'EN' : 'VI';
+            }
+
+            applyLanguage(currentLang);
+            document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+                applyLanguage(currentLang === 'vi' ? 'en' : 'vi');
+            });
+
+            document.getElementById('shuttle-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const t = translations[currentLang];
+                const btn = document.getElementById('submit-btn');
+                const feedback = document.getElementById('form-feedback');
+                const selectedPickup = document.querySelector('input[name="pickup"]:checked');
+
+                const payload = new URLSearchParams({
+                    name: document.getElementById('guest-name').value.trim(),
+                    phone: document.getElementById('guest-phone').value.trim(),
+                    pickup: selectedPickup ? selectedPickup.value : '',
+                    nonAlcoholicBeer: document.getElementById('pref-beer').checked ? 'Yes' : 'No',
+                    vegetarianMeal: document.getElementById('pref-veg').checked ? 'Yes' : 'No',
+                    note: document.getElementById('guest-note').value.trim()
+                });
+
+                btn.disabled = true;
+                btn.innerHTML = `<span>${t.btn_sending}</span>`;
+
+                if (!SHUTTLE_SHEET_URL) {
+                    setTimeout(() => {
+                        feedback.textContent = t.msg_demo;
+                        feedback.className = 'p-4 rounded-xl text-center text-sm font-sans bg-forest/10 text-forest font-medium border border-forest/20';
+                        btn.disabled = false;
+                        btn.innerHTML = `<span data-i18n="btn_submit">${t.btn_submit}</span>`;
+                    }, 400);
+                    return;
+                }
+
+                fetch(SHUTTLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: payload
+                }).then(() => {
+                    feedback.textContent = t.msg_success;
+                    feedback.className = 'p-4 rounded-xl text-center text-sm font-sans bg-forest/10 text-forest font-medium border border-forest/20';
+                    document.getElementById('shuttle-form').reset();
+                    btn.disabled = false;
+                    btn.innerHTML = `<span data-i18n="btn_submit">${t.btn_submit}</span>`;
+                }).catch(() => {
+                    feedback.textContent = t.msg_error;
+                    feedback.className = 'p-4 rounded-xl text-center text-sm font-sans bg-red-50 text-red-700 font-medium border border-red-200';
+                    btn.disabled = false;
+                    btn.innerHTML = `<span data-i18n="btn_submit">${t.btn_submit}</span>`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
