@@ -5,6 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Xe Đưa Đón Tiệc Vu Quy - Thanh Vân & Quang Huy (13/12/2026)</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ERROR POPUP MODAL -->
+    <div id="error-modal" class="hidden fixed inset-0 z-[70] bg-forest-dark/70 backdrop-blur-sm flex items-center justify-center p-5" role="dialog" aria-modal="true" aria-labelledby="err-modal-title">
+        <div class="bg-cream border-2 border-gold/50 rounded-2xl max-w-md w-full p-6 md:p-7 text-center shadow-2xl relative">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-red-100 text-red-700 text-2xl mb-3">⚠️</div>
+            <h3 id="err-modal-title" data-i18n="err_modal_title" class="font-serif text-2xl font-bold text-forest-dark mb-2">Oops! Something Went Wrong</h3>
+            <p data-i18n="err_modal_body" class="font-sans text-sm text-gray-700 leading-relaxed mb-5">
+                Sorry for the technical hiccup while saving your info. Please contact Huy at 0399 386 999 (Phone / Zalo) so we can note down your preferences right away!
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+                <a href="tel:0399386999" class="inline-flex items-center justify-center gap-2 py-3 px-4 bg-forest text-cream font-sans text-xs uppercase tracking-wider font-bold rounded-xl shadow hover:bg-forest-light transition-all">
+                    <span>📞</span>
+                    <span data-i18n="err_call_btn">Call 0399 386 999</span>
+                </a>
+                <a href="https://zalo.me/0399386999" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 py-3 px-4 bg-white text-forest border border-forest/30 font-sans text-xs uppercase tracking-wider font-bold rounded-xl shadow-sm hover:bg-cream-dark transition-all">
+                    <span>💬</span>
+                    <span data-i18n="err_zalo_btn">Zalo 0399 386 999</span>
+                </a>
+            </div>
+            <button type="button" id="err-modal-close" data-i18n="err_close_btn" class="w-full py-2.5 text-xs font-sans font-semibold text-gray-500 hover:text-forest-dark transition-colors">
+                Close
+            </button>
+        </div>
+    </div>
+
     <script>
         tailwind.config = {
             theme: {
@@ -441,7 +465,12 @@
                 btn_update: "Cập Nhật Thông Tin",
                 btn_cancel_edit: "Hủy chỉnh sửa",
                 btn_sending: "Đang lưu thông tin...",
-                msg_error: "Có lỗi xảy ra, Quý Khách vui lòng thử lại giúp tụi mình nhé!",
+                msg_error: "Có lỗi xảy ra! Xin lỗi Quý Khách vì sự cố này — vui lòng liên hệ Huy (0399 386 999) qua SĐT/Zalo để tụi mình hỗ trợ ghi nhận nhé!",
+                err_modal_title: "Ôi! Có Chút Trục Trặc Kỹ Thuật",
+                err_modal_body: "Xin lỗi Quý Khách vì sự cố khi lưu thông tin. Nhờ Quý Khách liên hệ Huy qua SĐT hoặc Zalo 0399 386 999 để tụi mình hỗ trợ ghi nhận ngay nhé!",
+                err_call_btn: "Gọi 0399 386 999",
+                err_zalo_btn: "Zalo 0399 386 999",
+                err_close_btn: "Đóng",
                 recap_title: "Đã Ghi Nhận Thông Tin!",
                 recap_sub: "Thông tin của Quý Khách đã được lưu lại. Nhớ giữ link này để xem thông tin Trưởng xe từng trạm gần ngày 13/12 nhé!",
                 recap_name: "Khách mời:",
@@ -505,7 +534,12 @@
                 btn_update: "Update Registration",
                 btn_cancel_edit: "Cancel Edit",
                 btn_sending: "Saving...",
-                msg_error: "Something went wrong. Please try again!",
+                msg_error: "Something went wrong! Sorry for the bug — please contact Huy at 0399 386 999 (Phone/Zalo) so we can take your info!",
+                err_modal_title: "Oops! Something Went Wrong",
+                err_modal_body: "Sorry for the technical hiccup while saving your info. Please contact Huy at 0399 386 999 (Phone / Zalo) so we can note down your preferences right away!",
+                err_call_btn: "Call 0399 386 999",
+                err_zalo_btn: "Zalo 0399 386 999",
+                err_close_btn: "Close",
                 recap_title: "Preferences Saved!",
                 recap_sub: "Your preferences are saved. Keep this link handy to check your Shuttle Captain details before Dec 13!",
                 recap_name: "Guest:",
@@ -536,6 +570,11 @@
             const submitBtn = document.getElementById('submit-btn');
             const cancelEditBtn = document.getElementById('cancel-edit-btn');
             const errorEl = document.getElementById('form-error');
+            const errorModal = document.getElementById('error-modal');
+            const closeErrorModal = () => errorModal.classList.add('hidden');
+            document.getElementById('err-modal-close').addEventListener('click', closeErrorModal);
+            errorModal.addEventListener('click', (ev) => { if (ev.target === errorModal) closeErrorModal(); });
+            document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeErrorModal(); });
 
             if (guestName) {
                 const decoded = decodeURIComponent(guestName.replace(/\+/g, ' '));
@@ -685,6 +724,7 @@
                     submitBtn.innerHTML = `<span>${isEditing ? t.btn_update : t.btn_submit}</span>`;
                     errorEl.textContent = t.msg_error;
                     errorEl.classList.remove('hidden');
+                    errorModal.classList.remove('hidden');
                 });
             });
         });
