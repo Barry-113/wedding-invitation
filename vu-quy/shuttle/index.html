@@ -664,10 +664,14 @@
 
                 fetch(SHUTTLE_SHEET_URL, {
                     method: 'POST',
-                    mode: 'no-cors',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                     body: new URLSearchParams(regData)
-                }).then(() => {
+                }).then(async (res) => {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const json = await res.json();
+                    if (!json || (json.status !== 'ok' && json.status !== 'added' && json.status !== 'updated')) {
+                        throw new Error('Unexpected response');
+                    }
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(regData));
                     isEditing = false;
                     isSubmitting = false;
