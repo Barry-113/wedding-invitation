@@ -61,10 +61,10 @@
         <span id="lang-toggle-label">EN</span>
     </button>
 
-    <main class="max-w-[680px] mx-auto min-h-screen bg-cream shadow-2xl relative overflow-hidden">
+    <main class="w-full max-w-[680px] lg:max-w-5xl mx-auto min-h-screen lg:min-h-0 bg-cream shadow-2xl relative overflow-hidden lg:my-8 lg:rounded-3xl lg:border lg:border-forest/15">
 
         <!-- HERO HEADER -->
-        <section class="relative bg-forest text-cream pt-12 pb-12 px-6 text-center rounded-b-[40px] shadow-md overflow-hidden">
+        <section class="relative bg-forest text-cream pt-12 pb-12 lg:py-14 px-6 lg:px-12 text-center rounded-b-[40px] shadow-md overflow-hidden">
             <div class="absolute inset-0 opacity-5 pointer-events-none flex flex-wrap gap-10 items-center justify-center overflow-hidden text-6xl select-none">
                 <span>囍</span><span>囍</span><span>囍</span><span>囍</span><span>囍</span>
             </div>
@@ -75,7 +75,7 @@
                 <h1 data-i18n="hero_title" class="font-serif text-4xl md:text-5xl font-bold tracking-wide text-cream mb-3">
                     Lên Xe Đi Ăn Cưới Thôi!
                 </h1>
-                <p data-i18n="hero_sub" class="font-sans text-sm text-cream/85 max-w-md mx-auto leading-relaxed mb-5">
+                <p data-i18n="hero_sub" class="font-sans text-sm md:text-base text-cream/85 max-w-md lg:max-w-xl mx-auto leading-relaxed mb-5">
                     Đường xa kẹt xe cứ để Thanh Vân &amp; Quang Huy lo — Quý Khách chỉ cần lên đồ thật xinh, mang bụng thật đói và chốt trạm đón bên dưới nha! ✨
                 </p>
                 <div class="inline-flex items-center gap-2 text-xs text-gold-light/90 bg-forest-dark/50 px-4 py-2 rounded-xl border border-cream/15">
@@ -85,8 +85,11 @@
             </div>
         </section>
 
+        <!-- MAIN CONTENT GRID (1-COL MOBILE, 2-COL DESKTOP) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-forest/10">
+
         <!-- TIMELINE SECTION -->
-        <section class="py-10 px-6 border-b border-forest/10">
+        <section class="lg:col-span-5 py-10 px-6 lg:px-8 border-b lg:border-b-0 lg:border-r border-forest/10">
             <div class="text-center mb-8">
                 <div class="inline-block border-b-[1.5px] border-forest pb-1.5">
                     <h2 data-i18n="tl_heading" class="font-serif text-2xl font-bold tracking-[0.12em] uppercase text-forest">
@@ -98,7 +101,7 @@
                 </p>
             </div>
 
-            <div class="max-w-md mx-auto relative pl-7 space-y-5 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-forest/20">
+            <div class="max-w-md lg:max-w-none mx-auto relative pl-7 space-y-4 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-forest/20">
                 <!-- Stop 1 -->
                 <div class="relative">
                     <span class="absolute -left-7 top-1.5 w-6 h-6 rounded-full bg-forest text-gold text-[11px] font-bold flex items-center justify-center shadow">1</span>
@@ -175,7 +178,7 @@
                 </div>
             </div>
 
-            <div class="max-w-md mx-auto mt-6 p-3.5 rounded-xl bg-gold/15 border border-gold/40 text-center">
+            <div class="max-w-md lg:max-w-none mx-auto mt-6 p-3.5 rounded-xl bg-gold/15 border border-gold/40 text-center">
                 <p data-i18n="bookmark_note" class="font-sans text-xs text-forest-dark leading-relaxed">
                     🔖 <strong>Mẹo nhỏ:</strong> Quý Khách nhớ lưu lại đường link này nhé — tụi mình sẽ cập nhật <strong>thông tin Trưởng xe (tên, SĐT &amp; biển số)</strong> cho từng trạm ngay trên trang này để Quý Khách tiện theo dõi!
                 </p>
@@ -183,7 +186,7 @@
         </section>
 
         <!-- REGISTRATION FORM & RECAP SECTION -->
-        <section id="form-section" class="py-10 px-6 bg-cream-dark/25 border-b border-forest/10">
+        <section id="form-section" class="lg:col-span-7 py-10 px-6 lg:px-10 bg-cream-dark/25">
             <div class="text-center mb-8">
                 <div class="inline-block border-b-[1.5px] border-forest pb-1.5">
                     <h2 id="section-heading" data-i18n="form_heading" class="font-serif text-2xl font-bold tracking-[0.12em] uppercase text-forest">
@@ -196,9 +199,9 @@
             </div>
 
             <!-- REGISTRATION FORM -->
-            <form id="shuttle-form" class="max-w-md mx-auto space-y-6">
+            <form id="shuttle-form" class="max-w-md lg:max-w-none mx-auto space-y-6">
                 <!-- Name & Phone -->
-                <div class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label for="guest-name" data-i18n="lbl_name" class="block font-sans text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Tên của Quý Khách *</label>
                         <input type="text" id="guest-name" name="name" required data-i18n-placeholder="ph_name" placeholder="Tên hoặc biệt danh để bác tài gọi điểm danh" class="w-full px-4 py-3.5 bg-white border border-forest/20 rounded-xl font-sans text-sm focus:outline-none focus:border-forest text-forest-dark shadow-sm">
@@ -212,7 +215,7 @@
                 <!-- Pickup Location Options -->
                 <div>
                     <p data-i18n="lbl_pickup" class="font-sans text-xs font-bold uppercase tracking-wider text-forest mb-2.5">Chọn điểm đón xe *</p>
-                    <div class="space-y-2.5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <label class="block cursor-pointer">
                             <input type="radio" name="pickup" value="Thảo Cầm Viên (15:30 - 15:45)" required class="sr-only pickup-radio">
                             <div class="pickup-card flex items-start gap-3 p-3.5 bg-white border border-forest/20 rounded-xl transition-all hover:border-forest/50">
@@ -272,7 +275,7 @@
                 <!-- Special Requests Checkboxes -->
                 <div>
                     <p data-i18n="lbl_prefs" class="font-sans text-xs font-bold uppercase tracking-wider text-forest mb-2.5">Yêu cầu đặc biệt tại tiệc (tùy chọn)</p>
-                    <div class="space-y-2.5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <label class="block cursor-pointer">
                             <input type="checkbox" id="pref-beer" name="nonAlcoholicBeer" class="sr-only pref-checkbox">
                             <div class="pref-card flex items-start gap-3 p-3.5 bg-white border border-forest/20 rounded-xl transition-all hover:border-forest/50">
@@ -321,7 +324,7 @@
             </form>
 
             <!-- RECAP CARD (SHOWN AFTER SUBMIT / ON REVISIT TO PREVENT DUPLICATES) -->
-            <div id="recap-card" class="hidden max-w-md mx-auto bg-white border-2 border-forest/20 rounded-2xl p-6 shadow-xl">
+            <div id="recap-card" class="hidden max-w-md lg:max-w-lg mx-auto bg-white border-2 border-forest/20 rounded-2xl p-6 lg:p-8 shadow-xl">
                 <div class="text-center pb-4 mb-4 border-b border-forest/10">
                     <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-forest text-gold text-2xl mb-2 shadow">✓</div>
                     <h3 data-i18n="recap_title" class="font-serif text-2xl font-bold text-forest-dark">Đã Ghi Nhận Thông Tin!</h3>
@@ -362,9 +365,11 @@
             </div>
         </section>
 
+        </div><!-- END MAIN CONTENT GRID -->
+
         <!-- INVITATION & WISHES CTA (FOR OFFLINE + ONLINE GUESTS) -->
-        <section class="py-10 px-6 text-center bg-cream">
-            <div class="max-w-md mx-auto p-6 rounded-2xl bg-forest text-cream shadow-xl border border-gold/30">
+        <section class="py-10 px-6 lg:px-12 text-center bg-cream">
+            <div class="max-w-md lg:max-w-2xl mx-auto p-6 lg:p-8 rounded-2xl bg-forest text-cream shadow-xl border border-gold/30">
                 <div class="font-serif text-3xl text-gold mb-2">囍</div>
                 <h3 data-i18n="inv_title" class="font-serif text-2xl font-bold mb-2">Xem Thiệp Vu Quy &amp; Gửi Lời Chúc</h3>
                 <p data-i18n="inv_desc" class="font-sans text-xs text-cream/85 leading-relaxed mb-5">
