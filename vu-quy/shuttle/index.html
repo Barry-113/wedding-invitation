@@ -701,10 +701,15 @@
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = `<span>${t.btn_sending}</span>`;
 
+                const sheetPayload = {
+                    ...regData,
+                    phone: regData.phone.startsWith("'") ? regData.phone : "'" + regData.phone
+                };
+
                 fetch(SHUTTLE_SHEET_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: new URLSearchParams(regData)
+                    body: new URLSearchParams(sheetPayload)
                 }).then(async (res) => {
                     if (!res.ok) throw new Error('HTTP ' + res.status);
                     const json = await res.json();
